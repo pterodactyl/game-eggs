@@ -23,7 +23,7 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\n\r\nURL=\"https:\/\/wizards.cdn.spacestation14.com\/fork\/wizards\"\r\n\r\nV=$(curl -s \"$URL\" | grep -m1 -oP '<span[^>]*class=\"[^\"]*\\bversionNumber\\b[^\"]*\"[^>]*>\\K[^<]+')\r\n\r\nARCH=$([[ \"$(uname -m)\" == \"x86_64\" ]] && echo \"linux-x64\" || echo \"linux-arm64\")\r\n\r\nmkdir -p \/mnt\/server\r\ncd \/mnt\/server\r\n\r\necho \"Running: curl -sSL -o server_linux.zip ${URL}\/version\/${V}\/file\/SS14.Server_${ARCH}.zip\"\r\ncurl -sSL -o server_linux.zip \"${URL}\/version\/${V}\/file\/SS14.Server_${ARCH}.zip\"\r\nunzip -o server_linux.zip\r\nrm server_linux.zip\r\n\r\nchmod +x Robust.Server\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
-            "container": "ghcr.io\/ptero-eggs\/installers:debian",
+            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
             "entrypoint": "bash"
         }
     },
