@@ -61,9 +61,9 @@ The server does not create a world until an Owner ID is set. Until then it stays
 
 **Default World Name**: The name of the world the server creates on first startup. Commas, double quotes and backslashes are not allowed, because the game cuts the name at a comma.
 
-### Optional
-
 **Admin Password**: Required, 8 to 64 characters. Lets players other than the owner manage the server. Do not reuse the World Password here, or every player who joins gets admin rights.
+
+### Optional
 
 > **World management needs the Beacon Port.** The game manages world settings over a separate UDP beacon port, not the game port. Without an allocation for it, the owner and admins cannot manage the world. See [Server Ports](#server-ports).
 
