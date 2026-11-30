@@ -10,7 +10,7 @@
     "description": "Trackmania combines easy-to-learn, hard-to-master gameplay with a wide diversity of tracks and skin customization, in addition to regular seasons & live events.",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/TrackmaniaServer \/dedicated_cfg=dedicated_cfg.txt \/game_settings={{GAME_CONFIG}} \/noDaemon",

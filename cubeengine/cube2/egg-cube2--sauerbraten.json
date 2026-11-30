@@ -10,7 +10,7 @@
     "description": "Cube 2: Sauerbraten is a free multiplayer & singleplayer first person shooter, the successor of the Cube FPS.\r\nMuch like the original Cube, the aim of this game is fun, old school deathmatch gameplay and also to allow map\/geometry editing to be done cooperatively in-game.",
     "features": null,
     "docker_images": {
-        "Debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+        "Debian": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/bin_unix\/linux_64_server -j{{SERVER_PORT}} -n{{CUBE_SERVERDESCRIPTION}} -c{{CUBE_MAXPLAYERS}} -m{{CUBE_MASTERSERVER}}  -p{{CUBE_ADMINPASSWORD}}",

@@ -10,7 +10,7 @@
     "description": "Drive around the interstate with your buddy, enjoy GTAs environment, make own missions and events or just chill in Grove Street! \ud83c\udf10",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/RageCoop.Server",

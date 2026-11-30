@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/steamcmd:ubuntu": "ghcr.io\/ptero-eggs\/steamcmd:ubuntu"
+        "ghcr.io\/pterodactyl\/steamcmd:ubuntu": "ghcr.io\/pterodactyl\/steamcmd:ubuntu"
     },
     "file_denylist": [],
     "startup": ".\/PlainsOfPain.x86_64 -nographics -batchmode -ignorecompilererrors -cc -config \"configs\/server.json\" -port {{SERVER_PORT}} -queryPort {{QUERY_PORT}}",

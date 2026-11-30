@@ -10,7 +10,7 @@
     "description": "This is the server for the multiplayer mod BeamMP for the game BeamNG.drive. The server is the point through which all clients communicate. You can write lua mods for the server, detailed instructions on the BeamMP Wiki.",
     "features": null,
     "docker_images": {
-        "Debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+        "Debian": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/BeamMP-Server",

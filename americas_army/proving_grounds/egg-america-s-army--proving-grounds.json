@@ -10,7 +10,7 @@
     "description": "America\u2019s Army: Proving Grounds is the official game of the U.S. Army and part of the highly acclaimed America\u2019s Army game series. This free military game focuses on small unit tactical maneuvers and puts you to the test in a wide variety of new America\u2019s Army maps and AA fan favorites.",
     "features": [],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/Binaries\/Linux\/AAPG -port={{SERVER_PORT}} -SAP={{AUTH_PORT}} -SQP={{QUERY_PORT}} -servername=\\\"{{SERVER_NAME}}\\\"",

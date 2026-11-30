@@ -10,7 +10,7 @@
     "description": "Archean invites you to unleash your creativity alone or with friends in a creative sandbox mode. Design and build vehicles, bases, rockets, space stations and much more using customizable modular blocks. Create unique configurations using components, program their behavior and explore an environment free of constraints.Test your builds, refine your designs and defy the laws of physics. Archean is a game in development focused on engineering and build.",
     "features": [],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:ubuntu": "ghcr.io\/ptero-eggs\/yolks:ubuntu"
+        "ghcr.io\/pterodactyl\/yolks:ubuntu": "ghcr.io\/pterodactyl\/yolks:ubuntu"
     },
     "file_denylist": [],
     "startup": "cd \/home\/container\/Archean-game; .\/Archean_server",

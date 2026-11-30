@@ -10,7 +10,7 @@
     "description": "FortressCraft Evolved is a unique blend of Voxel Landscapes, Tower Defense, Crafting, Logistics, Exploration, Combat and Assembly lines. Players begin by crash-landing on a strange alien world, left with only a small handful of starting machines..",
     "features": null,
     "docker_images": {
-        "Debian STEAMCMD": "ghcr.io\/ptero-eggs\/steamcmd:debian"
+        "Debian STEAMCMD": "ghcr.io\/pterodactyl\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "rm .\/unity.log; .\/FC_Linux_Universal.x86_64 -batchmode -nographics -logFile .\/unity.log & ENS_PID=$! ; tail -c0 -F .\/unity.log --pid=$ENS_PID | grep -Ev \"Filename:|DebugBindings|buildslave|Line:\"",

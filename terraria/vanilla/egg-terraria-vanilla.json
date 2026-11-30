@@ -10,7 +10,7 @@
     "description": "Dig, fight, explore, build! Nothing is impossible in this action-packed adventure game.",
     "features": null,
     "docker_images": {
-        "Debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+        "Debian": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/TerrariaServer.bin.x86_64 -config serverconfig.txt",

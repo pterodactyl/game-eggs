@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "SteamCMD_Debian": "ghcr.io\/ptero-eggs\/steamcmd:debian"
+        "SteamCMD_Debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
     },
     "file_denylist": [
         "PalServer.sh"
