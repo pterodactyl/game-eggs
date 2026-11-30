@@ -10,7 +10,7 @@
     "description": "Open-world fantasy survival RPG. Borderless distance-based difficulty with player built fast-travel, modular-building, and town management.",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/games:source": "ghcr.io\/ptero-eggs\/games:source"
+        "ghcr.io\/pterodactyl\/games:source_bookworm": "ghcr.io\/pterodactyl\/games:source_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/Solace\\ Crafting.x86_64",

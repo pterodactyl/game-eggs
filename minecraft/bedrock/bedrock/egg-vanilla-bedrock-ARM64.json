@@ -12,7 +12,7 @@
         "pid_limit"
     ],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:box64": "ghcr.io\/ptero-eggs\/yolks:box64"
+        "ghcr.io\/pterodactyl\/yolks:box64": "ghcr.io\/pterodactyl\/yolks:box64"
     },
     "file_denylist": [],
     "startup": "box64 .\/bedrock_server",

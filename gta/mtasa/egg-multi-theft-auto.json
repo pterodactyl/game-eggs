@@ -10,7 +10,7 @@
     "description": "What more could you want? Multi Theft Auto provides the best online Grand Theft Auto experience there is. Read on to find out more.",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/games:mta": "ghcr.io\/ptero-eggs\/games:mta"
+        "ghcr.io\/pterodactyl\/games:mta": "ghcr.io\/pterodactyl\/games:mta"
     },
     "file_denylist": [],
     "startup": ".\/mta-server64 --port {{SERVER_PORT}} --httpport {{SERVER_WEBPORT}} -n",

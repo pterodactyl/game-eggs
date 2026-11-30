@@ -10,7 +10,7 @@
     "description": "A multiplayer mod for Grand Theft Auto: San Andreas that is fully backwards compatible with San Andreas Multiplayer.",
     "features": null,
     "docker_images": {
-        "Samp": "ghcr.io\/ptero-eggs\/games:samp"
+        "Samp": "ghcr.io\/pterodactyl\/games:samp"
     },
     "file_denylist": [],
     "startup": ".\/omp-server",

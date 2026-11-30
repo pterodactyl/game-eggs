@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/games:dayz": "ghcr.io\/ptero-eggs\/games:dayz"
+        "ghcr.io\/pterodactyl\/games:dayz": "ghcr.io\/pterodactyl\/games:dayz"
     },
     "file_denylist": [],
     "startup": ".\/{{SERVER_BINARY}} -port={{SERVER_PORT}} -profiles=profiles -bepath=.\/ -config=serverDZ.cfg -mod={{CLIENT_MODS}} -serverMod={{SERVERMODS}} {{STARTUP_PARAMS}}",

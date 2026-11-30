@@ -10,7 +10,7 @@
     "description": "The vanilla Factorio server.\r\n\r\nhttps:\/\/www.factorio.com\/",
     "features": null,
     "docker_images": {
-        "Box64": "ghcr.io\/ptero-eggs\/yolks:box64"
+        "Box64": "ghcr.io\/pterodactyl\/yolks:box64"
     },
     "file_denylist": [],
     "startup": "if [ ! -f \".\/saves\/{{SAVE_NAME}}.zip\" ]; then box64 .\/bin\/x64\/factorio --create .\/saves\/{{SAVE_NAME}}.zip --map-gen-settings data\/map-gen-settings.json --map-settings data\/map-settings.json; fi;\r\nbox64 .\/bin\/x64\/factorio --port {{SERVER_PORT}} --server-settings data\/server-settings.json --start-server saves\/{{SAVE_NAME}}.zip",

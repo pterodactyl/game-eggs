@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "games_source": "ghcr.io\/ptero-eggs\/yolks:games_source"
+        "games_source": "ghcr.io\/pterodactyl\/games:source_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/srcds_run -game {{SRCDS_GAME}} -console -port {{SERVER_PORT}} +map {{SRCDS_MAP}} +ip 0.0.0.0 -strictportbind -norestart -debug +maxplayers {{MAXPLAYERS}}",

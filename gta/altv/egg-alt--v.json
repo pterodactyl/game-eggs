@@ -10,7 +10,7 @@
     "description": "alt:V Multiplayer a third-party multiplayer modification for Grand Theft Auto: V",
     "features": null,
     "docker_images": {
-        "ALT:V": "ghcr.io\/ptero-eggs\/games:altv"
+        "ALT:V": "ghcr.io\/pterodactyl\/games:altv"
     },
     "file_denylist": [],
     "startup": ".\/altv-server",

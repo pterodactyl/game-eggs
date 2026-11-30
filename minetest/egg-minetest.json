@@ -10,7 +10,7 @@
     "description": "An open source voxel game engine. Play one of our many games, mod a game to your liking, make your own game, or play on a multiplayer server.",
     "features": null,
     "docker_images": {
-        "Minetest": "ghcr.io\/ptero-eggs\/games:minetest"
+        "Minetest": "ghcr.io\/pterodactyl\/games:minetest"
     },
     "file_denylist": [],
     "startup": "luanti --server --port {{SERVER_PORT}} --gameid {{DEFAULT_GAME}} --world \/home\/container\/.minetest\/worlds\/{{WORLD_NAME}} --terminal --config \/home\/container\/.minetest\/minetest.conf --logfile \/home\/container\/server.log",

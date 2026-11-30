@@ -10,7 +10,7 @@
     "description": "SA-MP is a free Massively Multiplayer Online game mod for the PC version of Rockstar Games Grand Theft Auto: San Andreas (tm).",
     "features": null,
     "docker_images": {
-        "Samp": "ghcr.io\/ptero-eggs\/games:samp"
+        "Samp": "ghcr.io\/pterodactyl\/games:samp"
     },
     "file_denylist": [],
     "startup": ".\/samp03svr",
