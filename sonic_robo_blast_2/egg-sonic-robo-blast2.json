@@ -10,7 +10,7 @@
     "description": "Sonic Robo Blast 2 Dedicated Server",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:wine_latest": "ghcr.io\/ptero-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "rm .\/latest-log.txt; wine .\/srb2win.exe -dedicated -port {{SERVER_PORT}} -room {{ROOM_NR}} & ENS_PID=$! ; tail -c0 -F .\/latest-log.txt --pid=$ENS_PID",

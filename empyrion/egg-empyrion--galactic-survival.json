@@ -10,7 +10,7 @@
     "description": "Build and explore in a true space sandbox survival adventure. Construct mighty capital vessels, sprawling planetary settlements, and vast space stations in your galactic journey to discover the mysteries of Empyrion!",
     "features": [],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:wine_latest": "ghcr.io\/ptero-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "cd DedicatedServer ; wine EmpyrionDedicated.exe -batchmode -nographics -logFile ..\/Logs\/server\/server.log & PID=$! ; tail -c0 -F ..\/Logs\/server\/server.log & until nc -z 127.0.0.1 {{TELNET_PORT}}; do sleep 1;done ; telnet -E 127.0.0.1 {{TELNET_PORT}} ; wait $PID",

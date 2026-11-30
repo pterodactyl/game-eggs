@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "wine_latest": "ghcr.io\/ptero-eggs\/yolks:wine_latest"
+        "wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine \/home\/container\/LF\/Binaries\/Win64\/LFServer-Win64-Shipping.exe ?listen -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} -console -log --CRASHREPORTS {{OTHER_ARGS}} & NOTD_PID=$!; sleep 5; tail -c0 -F  \/home\/container\/LF\/Saved\/Logs\/LF.log --pid=$NOTD_PID",

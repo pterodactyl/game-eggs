@@ -12,8 +12,8 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "Wine Latest": "ghcr.io\/ptero-eggs\/yolks:wine_latest",
-        "Wine Staging": "ghcr.io\/ptero-eggs\/yolks:wine_staging"
+        "Wine Latest": "ghcr.io\/pterodactyl\/yolks:wine_latest",
+        "Wine Staging": "ghcr.io\/pterodactyl\/yolks:wine_staging"
     },
     "file_denylist": [],
     "startup": "wine .\/server\/CubicOdysseyServer.exe -Port={{GAME_PORT}} -Password=\"{{SERVER_PASSWORD}}\" -Gamemode={{GAMEMODE}} -MaxNumPlayers={{MAX_PLAYERS}}",

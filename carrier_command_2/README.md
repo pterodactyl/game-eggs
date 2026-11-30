@@ -137,7 +137,7 @@ need automatic patch updates, the trade-off is yours to make per-server.
 
 ### Wine, not Proton
 This egg uses the standard Pterodactyl Wine yolk
-(`ghcr.io/ptero-eggs/yolks:wine_latest`) rather than Proton. Two reasons:
+(`ghcr.io/pterodactyl/yolks:wine_latest`) rather than Proton. Two reasons:
 
 1. **Steam DLL availability.** CC2's `dedicated_server.exe` requires
    `steamclient.dll`, `tier0_s.dll`, and `vstdlib_s.dll` — Windows DLLs

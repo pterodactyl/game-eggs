@@ -10,8 +10,8 @@
     "description": "From one of the developers behind the original Rainbow Six\u00ae and Ghost Recon\u00ae games, comes a thinking-man's first-person shooter featuring in-depth character and weapon customization. Take your time. Think ahead. Get the job done.",
     "features": null,
     "docker_images": {
-        "Wine [Latest]": "ghcr.io\/ptero-eggs\/yolks:wine_latest",
-        "Wine [Staging]": "ghcr.io\/ptero-eggs\/yolks:wine_staging"
+        "Wine [Latest]": "ghcr.io\/pterodactyl\/yolks:wine_latest",
+        "Wine [Staging]": "ghcr.io\/pterodactyl\/yolks:wine_staging"
     },
     "file_denylist": [],
     "startup": "wine GroundBranch\/Binaries\/Win64\/GroundBranchServer-Win64-Shipping.exe MultiHome=0.0.0.0 Port={{SERVER_PORT}} QueryPort={{QUERY_PORT}} -log",

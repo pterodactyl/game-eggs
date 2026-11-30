@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "wine_latest": "ghcr.io\/ptero-eggs\/yolks:wine_latest"
+        "wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
     },
     "file_denylist": [],
     "startup": "wine contagionds.exe -console -steam -log -condebug -conclearlog -dedicated -game \".\\contagion\" +sv_lan 0 -port {{SERVER_PORT}} +map {{SRV_MAP}} +maxplayers {{SRV_MAXPLAYERS}} +servercfgfile \"{{SRV_CONFIG}}\"  -tickrate 128 -log & tail -F contagion\/console.log -c0 --pid $!",
