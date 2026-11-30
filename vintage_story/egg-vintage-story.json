@@ -10,9 +10,9 @@
     "description": "Vintage Story is an uncompromising wilderness survival sandbox game inspired by lovecraftian horror themes. Find yourself in a ruined world reclaimed by nature and permeated by unnerving temporal disturbances. Relive the advent of human civilization, or take your own path.",
     "features": [],
     "docker_images": {
-        "Dotnet 8": "ghcr.io\/ptero-eggs\/yolks:dotnet_8",
-        "Dotnet 9": "ghcr.io\/ptero-eggs\/yolks:dotnet_9",
-        "Dotnet 10": "ghcr.io\/ptero-eggs\/yolks:dotnet_10"
+        "Dotnet 8": "ghcr.io\/pterodactyl\/yolks:dotnet_8",
+        "Dotnet 9": "ghcr.io\/pterodactyl\/yolks:dotnet_9",
+        "Dotnet 10": "ghcr.io\/pterodactyl\/yolks:dotnet_10"
     },
     "file_denylist": [],
     "startup": ".\/VintagestoryServer --dataPath .\/data --port={{SERVER_PORT}} --maxclients={{MAX_CLIENTS}} {{OPTIONS}}",

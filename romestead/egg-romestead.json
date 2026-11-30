@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:dotnet_8": "ghcr.io\/ptero-eggs\/yolks:dotnet_8"
+        "ghcr.io\/pterodactyl\/yolks:dotnet_8": "ghcr.io\/pterodactyl\/yolks:dotnet_8"
     },
     "file_denylist": [],
     "startup": "sed -i -E 's\/^( )+\/\\1\/' config.json; export HOME=\/home\/container; export XDG_DATA_HOME=\/home\/container\/.local\/share; export XDG_CONFIG_HOME=\/home\/container\/.config; export LD_LIBRARY_PATH=\"\/home\/container:\/home\/container\/linux64:${LD_LIBRARY_PATH}\"; dotnet Server.dll 2>&1 | stdbuf -oL tr '\\r' '\\n' | tee \/home\/container\/logs\/latest.log",

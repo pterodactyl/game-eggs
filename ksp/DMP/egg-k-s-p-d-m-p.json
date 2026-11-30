@@ -10,7 +10,7 @@
     "description": "Dark Multiplayer mod server for Kerbal Space Program",
     "features": null,
     "docker_images": {
-        "Mono": "ghcr.io\/ptero-eggs\/yolks:mono_latest"
+        "Mono": "ghcr.io\/pterodactyl\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": "mono DMPServer.exe",

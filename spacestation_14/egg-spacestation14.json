@@ -10,7 +10,7 @@
     "description": "Space Station 14 tells the story of an ordinary shift on a space station gone wrong. Immerse yourself into your role, tinker with detailed systems, and survive the chaos in this round-based multiplayer role playing game.",
     "features": null,
     "docker_images": {
-        "Dotnet 9": "ghcr.io\/ptero-eggs\/yolks:dotnet_9"
+        "Dotnet 9": "ghcr.io\/pterodactyl\/yolks:dotnet_9"
     },
     "file_denylist": [],
     "startup": ".\/Robust.Server",

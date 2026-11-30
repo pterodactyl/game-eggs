@@ -10,7 +10,7 @@
     "description": "Neos VR is a metaverse engineered for the unknown! It\u2019s one of the most versatile and feature rich metaverses for virtual reality, designed so everybody can find something interesting or useful to do in a social setting.",
     "features": null,
     "docker_images": {
-        "Mono": "ghcr.io\/ptero-eggs\/yolks:mono_latest"
+        "Mono": "ghcr.io\/pterodactyl\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": "mono Neos.exe -c .\/Config\/Config.json -l .\/Logs $(if {{ENABLE_MODLOADER}}; then echo \"-LoadAssembly .\/NeosModLoaderHeadless.dll\"; fi)",

@@ -10,7 +10,7 @@
     "description": "Dedicated server for the LunaMultiplayer (LMP) mod for Kerbal Space Program. Automatically installs the latest or specified version from GitHub. Runs on .NET 5 using the official Ptero-Eggs yolk.",
     "features": null,
     "docker_images": {
-        "Dotnet 5 ": " ghcr.io\/ptero-eggs\/yolks:dotnet_5"
+        "Dotnet 5 ": " ghcr.io\/pterodactyl\/yolks:dotnet_5"
     },
     "file_denylist": [],
     "startup": "dotnet .\/LMPServer\/Server.dll",

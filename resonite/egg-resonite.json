@@ -10,7 +10,7 @@
     "description": "Enter a novel digital universe with infinite possibilities. Whether you resonate with people around the world in a casual conversation, playing games and socializing or you riff off each other when creating anything from art to programming complex games, you'll find your place here.",
     "features": null,
     "docker_images": {
-        "Mono": "ghcr.io\/ptero-eggs\/yolks:mono_latest"
+        "Mono": "ghcr.io\/pterodactyl\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": "mono Headless\/Resonite.exe -HeadlessConfig Headless\/Config\/Config.json -Logs Headless\/Logs $(if {{ENABLE_MODLOADER}}; then echo \"-LoadAssembly \"Libraries\/ResoniteModLoader.dll\"\"; fi)",

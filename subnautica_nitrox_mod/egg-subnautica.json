@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:dotnet_9": "ghcr.io\/ptero-eggs\/yolks:dotnet_9"
+        "ghcr.io\/pterodactyl\/yolks:dotnet_9": "ghcr.io\/pterodactyl\/yolks:dotnet_9"
     },
     "file_denylist": [],
     "startup": "SUBNAUTICA_INSTALLATION_PATH=\/home\/container\/subnautica XDG_CONFIG_HOME=\/home\/container\/.config .\/nitrox\/server --save nitrox_world --data-path \/home\/container\/NitroxData",

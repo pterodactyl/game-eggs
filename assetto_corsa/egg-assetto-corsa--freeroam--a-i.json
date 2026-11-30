@@ -10,7 +10,7 @@
     "description": "Custom Assetto Corsa server with focus on freeroam",
     "features": null,
     "docker_images": {
-        "Dotnet_8": "ghcr.io\/ptero-eggs\/yolks:dotnet_8"
+        "Dotnet_8": "ghcr.io\/pterodactyl\/yolks:dotnet_8"
     },
     "file_denylist": [],
     "startup": ".\/AssettoServer",

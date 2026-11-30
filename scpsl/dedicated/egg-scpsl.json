@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:mono_latest": "ghcr.io\/ptero-eggs\/yolks:mono_latest"
+        "ghcr.io\/pterodactyl\/yolks:mono_latest": "ghcr.io\/pterodactyl\/yolks:mono_latest"
     },
     "file_denylist": [],
     "startup": ".\/LocalAdmin {{SERVER_PORT}}",
