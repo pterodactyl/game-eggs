@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "Proton": "ghcr.io\/ptero-eggs\/steamcmd:proton"
+        "Proton": "ghcr.io\/pterodactyl\/steamcmd:proton"
     },
     "file_denylist": [],
     "startup": "rm \/home\/container\/TT2\/Saved\/Logs\/TT2.log; proton run .\/TT2\/Binaries\/Win64\/TT2Server-Win64-Shipping.exe -log & TTW_PID=$!; tail -c0 -F \/home\/container\/TT2\/Saved\/Logs\/TT2.log --pid=$TTW_PID",

@@ -10,7 +10,7 @@
     "description": "A game of aerospace industry and interplanetary exploration.",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/steamcmd:proton": "ghcr.io\/ptero-eggs\/steamcmd:proton"
+        "ghcr.io\/pterodactyl\/steamcmd:proton": "ghcr.io\/pterodactyl\/steamcmd:proton"
     },
     "file_denylist": [],
     "startup": "proton run .\/Astro\/Binaries\/Win64\/AstroServer-Win64-Shipping.exe",

@@ -11,9 +11,9 @@
     "features": null,
     "docker_images": {
         "NodeJS 21": "ghcr.io\/pterodactyl\/yolks:nodejs_21",
-        "NodeJS 20": "ghcr.io\/ptero-eggs\/yolks:nodejs_20",
-        "NodeJS 19": "ghcr.io\/ptero-eggs\/yolks:nodejs_19",
-        "NodeJS 18": "ghcr.io\/ptero-eggs\/yolks:nodejs_18"
+        "NodeJS 20": "ghcr.io\/pterodactyl\/yolks:nodejs_20_debian",
+        "NodeJS 19": "ghcr.io\/pterodactyl\/yolks:nodejs_19",
+        "NodeJS 18": "ghcr.io\/pterodactyl\/yolks:nodejs_18_debian"
     },
     "file_denylist": [],
     "startup": "exec .\/node_modules\/.bin\/clusterio{{SERVER_MODE}} run",
