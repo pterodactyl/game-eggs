@@ -6,24 +6,51 @@ Barotrauma is a 2D co-op survival horror submarine simulator, inspired by games 
 
 ## Server Ports
 
-Ports required to run the server in a table format.
+Ports required to run the server:
 
-| Port       | default |
-|------------|---------|
+| Port       | Default |
+| ---------- | ------- |
 | Game Port  | 27015   |
 | Query Port | 27016   |
 
-**WARNING
-You must edit the port and server settings in serversettings.xml file or your server will not work!**
+> **WARNING:** You must edit the port and server settings in `serversettings.xml` or your server will not work properly.
 
-## No console
+## Admin Permissions
 
-Barotrauma server does not currently have server console, it will just spam random messages. You have to add yourself as admin and type commands in-game. Admin file is located at Data/clientpermissions.xml, example config is below.
+To give yourself admin permissions, either join the server and run `giveperm yourusername all` in the server console or edit `Data/clientpermissions.xml`:
 
-```<?xml version="1.0" encoding="utf-8"?>
+```xml
+<?xml version="1.0" encoding="utf-8"?>
 <ClientPermissions>
   <Client
     name="YOUR INGAME NAME HERE"
-    steamid="YOUR STEAM64ID here"
+    steamid="YOUR STEAM64ID HERE"
     preset="Admin" />
 </ClientPermissions>
+```
+
+## Home & Harbor Expansion DLC
+
+The dedicated server does **not** include the Home & Harbor DLC. To install it manually:
+
+1. Upload the `DLC` folder from your local Barotrauma install directory to the server root.
+2. Add `<package path="DLC/Home &amp; Harbor/filelist.xml" />` to `config_player.xml` (see below) and restart the server.
+
+## Mods
+
+Upload mods to `LocalMods/` and enable DLC or mod packages inside `<regularpackages>` in `config_player.xml`:
+
+```xml
+<config>
+  <contentpackages>
+    <corepackage path="Content/ContentPackages/Vanilla.xml" />
+    <regularpackages>
+      <!--Home & Harbor Expansion-->
+      <package path="DLC/Home &amp; Harbor/filelist.xml" />
+      <!--Lua For Barotrauma-->
+      <package path="LocalMods/2559634234/filelist.xml" />
+    </regularpackages>
+  </contentpackages>
+</config>
+```
+
