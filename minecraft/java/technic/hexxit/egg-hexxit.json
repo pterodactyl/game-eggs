@@ -28,15 +28,15 @@
         "installation": {
             "container": "ghcr.io/pterodactyl/installers:alpine",
             "entrypoint": "ash",
-            "script": "#!/bin/ash\r\n# Forge Installation Script\r\n#\r\n# Server Files: /mnt/server\r\ncd /mnt/server\r\n\r\ncurl -sS https://servers.technicpack.net/Technic/servers/hexxit/Hexxit_Server_v$MODPACK_VERSION.zip -o Hexxit_$MODPACK_VERSION.zip\r\n\r\nunzip Hexxit_$MODPACK_VERSION.zip\r\n\r\nrm -rf Hexxit_$MODPACK_VERSION.zip\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
+            "script": "#!/bin/ash\r\n# Forge Installation Script\r\n#\r\n# Server Files: /mnt/server\r\ncd /mnt/server || exit 1\r\n\r\n## Solder reports 1.0.11 as the recommended build, but the Technic server CDN has no\r\n## Hexxit_Server_v1.0.11.zip. The request answers 404 with an empty body, so without\r\n## a status check the download and the extraction both fail silently and the install\r\n## still reports success with an empty server directory.\r\nHEXXIT_URL=\"https://servers.technicpack.net/Technic/servers/hexxit/Hexxit_Server_v${MODPACK_VERSION}.zip\"\r\n\r\nif ! curl -sSf -o \"Hexxit_${MODPACK_VERSION}.zip\" \"${HEXXIT_URL}\"; then\r\n    echo \"Failed to download Hexxit ${MODPACK_VERSION} from ${HEXXIT_URL}\"\r\n    echo \"That version has no published server download. Pick another MODPACK_VERSION.\"\r\n    exit 1\r\nfi\r\n\r\nif ! unzip -o \"Hexxit_${MODPACK_VERSION}.zip\"; then\r\n    echo \"Failed to extract Hexxit_${MODPACK_VERSION}.zip\"\r\n    exit 1\r\nfi\r\n\r\nrm -rf \"Hexxit_${MODPACK_VERSION}.zip\"\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
         }
     },
     "variables": [
         {
             "name": "Modpack Version",
-            "description": "Version of the modpack to use",
+            "description": "Version of the modpack to use. The Technic CDN has no server download for the recommended 1.0.11 yet, so 1.0.10 is the newest published version.",
             "env_variable": "MODPACK_VERSION",
-            "default_value": "1.0.11",
+            "default_value": "1.0.10",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:20",
