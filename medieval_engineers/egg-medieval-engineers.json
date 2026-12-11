@@ -1,0 +1,194 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-10T22:00:00+01:00",
+    "name": "Medieval Engineers",
+    "author": "eggs@goover.dev",
+    "description": "Medieval Engineers is a sandbox game about engineering, construction and maintenance of architecture and mechanisms built with medieval technology. Runs through Wine with .NET 4.8. Assign the Steam port (default 8766) as an additional allocation.",
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "ghcr.io/parkervcp/yolks:wine_latest": "ghcr.io/parkervcp/yolks:wine_latest"
+    },
+    "file_denylist": [],
+    "startup": "export WINEDLLOVERRIDES=\"mscoree=n,b;mshtml=n,b\"; wine /home/container/DedicatedServer64/MedievalEngineersDedicated.exe -path Z:\\\\home\\\\container\\\\config -console",
+    "config": {
+        "files": "{\n    \"config/MedievalEngineers-Dedicated.cfg\": {\n        \"parser\": \"xml\",\n        \"find\": {\n            \"MyConfigDedicated.SessionSettings.GameMode\": \"{{server.build.env.SERVER_MODE}}\",\n            \"MyConfigDedicated.SessionSettings.MaxPlayers\": \"{{server.build.env.MAX_PLAYERS}}\",\n            \"MyConfigDedicated.SessionSettings.AutoSaveInMinutes\": \"{{server.build.env.SAVE_INTERVAL}}\",\n            \"MyConfigDedicated.SessionSettings.EnableSaving\": \"{{server.build.env.SAVE_ENABLED}}\",\n            \"MyConfigDedicated.ServerPort\": \"{{server.build.default.port}}\",\n            \"MyConfigDedicated.SteamPort\": \"{{server.build.env.STEAM_PORT}}\",\n            \"MyConfigDedicated.ServerName\": \"{{server.build.env.SERVER_NAME}}\",\n            \"MyConfigDedicated.WorldName\": \"{{server.build.env.WORLD_NAME}}\",\n            \"MyConfigDedicated.ServerDescription\": \"{{server.build.env.SERVER_DESC}}\"\n        }\n    }\n}",
+        "startup": "{\n    \"done\": \"MedievalEngineersDedicated.exe\"\n}",
+        "logs": "{}",
+        "stop": "^^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\r\n# Medieval Engineers - Installation Script (based on parkervcp Space Engineers egg)\r\n\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd /tmp\r\nmkdir -p /mnt/server/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C /mnt/server/steamcmd\r\nmkdir -p /mnt/server/steamapps\r\ncd /mnt/server/steamcmd\r\n\r\nchown -R root:root /mnt\r\nexport HOME=/mnt/server\r\n\r\n## install game using steamcmd (Windows build, run through Wine)\r\n./steamcmd.sh +force_install_dir /mnt/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit\r\n\r\n## set up 32 bit libraries\r\nmkdir -p /mnt/server/.steam/sdk32\r\ncp -v linux32/steamclient.so ../.steam/sdk32/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p /mnt/server/.steam/sdk64\r\ncp -v linux64/steamclient.so ../.steam/sdk64/steamclient.so\r\n\r\n## Config and saves folder\r\n## On first start the server generates a new world from the scenario below.\r\nmkdir -p $HOME/config/Saves\r\n\r\n## Write default Medieval Engineers config (scenario RandomStart = new world on first start)\r\nif [ ! -f $HOME/config/MedievalEngineers-Dedicated.cfg ]; then\r\ncat > $HOME/config/MedievalEngineers-Dedicated.cfg << 'EOF'\r\n<?xml version=\"1.0\"?>\r\n<MyConfigDedicated xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\r\n  <SessionSettings>\r\n    <GameMode>Survival</GameMode>\r\n    <InventorySizeMultiplier>5</InventorySizeMultiplier>\r\n    <OnlineMode>PUBLIC</OnlineMode>\r\n    <MaxPlayers>4</MaxPlayers>\r\n    <MaxFloatingObjects>64</MaxFloatingObjects>\r\n    <MaxBackupSaves>2</MaxBackupSaves>\r\n    <EnableSpectator>false</EnableSpectator>\r\n    <EnableCopyPaste>false</EnableCopyPaste>\r\n    <ShowPlayerNamesOnHud>true</ShowPlayerNamesOnHud>\r\n    <AutoSaveInMinutes>5</AutoSaveInMinutes>\r\n    <EnableSaving>true</EnableSaving>\r\n    <ProceduralSeed>0</ProceduralSeed>\r\n    <DestructibleBlocks>true</DestructibleBlocks>\r\n    <ViewDistance>2600</ViewDistance>\r\n    <Enable3rdPersonView>true</Enable3rdPersonView>\r\n    <EnableSunRotation>true</EnableSunRotation>\r\n    <PhysicsIterations>4</PhysicsIterations>\r\n    <SunRotationIntervalMinutes>120</SunRotationIntervalMinutes>\r\n    <DaysPerSeason>4</DaysPerSeason>\r\n    <MaxSolarAltitude>0.41</MaxSolarAltitude>\r\n    <EnableVoxelDestruction>true</EnableVoxelDestruction>\r\n    <EnableStructuralSimulation>true</EnableStructuralSimulation>\r\n    <MessageOfTheDay />\r\n    <ServerSideChatLogging>true</ServerSideChatLogging>\r\n    <VegetationDistance>0</VegetationDistance>\r\n    <GrassDensity>Disabled</GrassDensity>\r\n    <ShadowsQuality>DISABLED</ShadowsQuality>\r\n    <AllowedBlueprintLocations>All</AllowedBlueprintLocations>\r\n    <EnableLargeDynamicGridDecay>true</EnableLargeDynamicGridDecay>\r\n    <MaximumBots>3</MaximumBots>\r\n    <EnableHostileAI>true</EnableHostileAI>\r\n    <EnableFastTravel>true</EnableFastTravel>\r\n    <EnableTravelReachability>true</EnableTravelReachability>\r\n    <MaxActiveFracturePieces>50</MaxActiveFracturePieces>\r\n  </SessionSettings>\r\n  <Scenario Type=\"ScenarioDefinition\" Subtype=\"RandomStart\" />\r\n  <LoadWorld />\r\n  <IP>0.0.0.0</IP>\r\n  <SteamPort>8766</SteamPort>\r\n  <ServerPort>27016</ServerPort>\r\n  <Administrators />\r\n  <Banned />\r\n  <Mods />\r\n  <GroupID>0</GroupID>\r\n  <ServerName>Medieval Engineers Server</ServerName>\r\n  <WorldName>World</WorldName>\r\n  <ServerDescription>A Pterodactyl hosted Medieval Engineers Server</ServerDescription>\r\n  <PauseGameWhenEmpty>true</PauseGameWhenEmpty>\r\n  <IgnoreLastSession>false</IgnoreLastSession>\r\n  <RemoteApiEnabled>false</RemoteApiEnabled>\r\n  <PublicRemoteApiEnabled>false</PublicRemoteApiEnabled>\r\n  <RemoteApiPort>8080</RemoteApiPort>\r\n</MyConfigDedicated>\r\nEOF\r\nfi\r\n\r\n# copy libs for mod support\r\ncp -v $HOME/steamclient.dll ../DedicatedServer64/\r\ncp -v $HOME/steamclient64.dll ../DedicatedServer64/\r\ncp -v $HOME/tier0_s.dll ../DedicatedServer64/\r\ncp -v $HOME/tier0_s64.dll ../DedicatedServer64/\r\ncp -v $HOME/vstdlib_s.dll ../DedicatedServer64/\r\ncp -v $HOME/vstdlib_s64.dll ../DedicatedServer64/\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"\r\n",
+            "container": "ghcr.io/parkervcp/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "APP ID",
+            "description": "The ID corresponding to the game to download.",
+            "env_variable": "SRCDS_APPID",
+            "default_value": "367970",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|numeric|in:367970",
+            "field_type": "text"
+        },
+        {
+            "name": "Beta Branch",
+            "description": "Steam beta branch of the dedicated server. Leave empty for the standard version, or enter the Community Edition branch name. Players must use the same branch. Reinstall the server after changing it.",
+            "env_variable": "SRCDS_BETAID",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:40",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Name",
+            "description": "Name of the server, appears in Steam browser.",
+            "env_variable": "SERVER_NAME",
+            "default_value": "A Pterodactyl hosted Medieval Engineers Server",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "World Name",
+            "description": "Name of the world. Used when the server creates a new world.",
+            "env_variable": "WORLD_NAME",
+            "default_value": "World",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Description",
+            "description": "Description of the game",
+            "env_variable": "SERVER_DESC",
+            "default_value": "A Pterodactyl hosted Medieval Engineers Server",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:200",
+            "field_type": "text"
+        },
+        {
+            "name": "Game Mode",
+            "description": "Game Mode setting: Survival, Creative",
+            "env_variable": "SERVER_MODE",
+            "default_value": "Survival",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:Survival,Creative",
+            "field_type": "text"
+        },
+        {
+            "name": "Maximum Players",
+            "description": "",
+            "env_variable": "MAX_PLAYERS",
+            "default_value": "4",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|digits_between:1,16",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Saving",
+            "description": "",
+            "env_variable": "SAVE_ENABLED",
+            "default_value": "true",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "Auto Save Interval",
+            "description": "Time between auto saves specified in minutes",
+            "env_variable": "SAVE_INTERVAL",
+            "default_value": "5",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|digits_between:1,3",
+            "field_type": "text"
+        },
+        {
+            "name": "Steam Port",
+            "description": "Steam port. Must also be assigned to the server as an additional allocation.",
+            "env_variable": "STEAM_PORT",
+            "default_value": "8766",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|numeric|max:65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Auto Update",
+            "description": "",
+            "env_variable": "AUTO_UPDATE",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "WINEDEBUG",
+            "description": "WINEDEBUG: Debug Level of wine",
+            "env_variable": "WINEDEBUG",
+            "default_value": "-all",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:20",
+            "field_type": "text"
+        },
+        {
+            "name": "Windows Install",
+            "description": "Required for auto-update",
+            "env_variable": "WINDOWS_INSTALL",
+            "default_value": "1",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|in:1",
+            "field_type": "text"
+        },
+        {
+            "name": "WINETRICKS_RUN",
+            "description": "",
+            "env_variable": "WINETRICKS_RUN",
+            "default_value": "win11 vcrun2022 dotnet48 corefonts",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "WINEARCH",
+            "description": "",
+            "env_variable": "WINEARCH",
+            "default_value": "win64",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        },
+        {
+            "name": "WINEPATH",
+            "description": "",
+            "env_variable": "WINEPATH",
+            "default_value": "/home/container",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        }
+    ]
+}
