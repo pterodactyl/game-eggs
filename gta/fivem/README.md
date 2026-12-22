@@ -18,14 +18,19 @@ FiveM is a modification for Grand Theft Auto V enabling you to play multiplayer 
 
 ## Notice
 
-Currently the script can get versions from the builds site.
+The `FIVEM_EDITION` variable picks the server to install. Reinstall the server after changing it.
+
+* `legacy` (default): FXServer, for FiveM and RedM.
+* `enhanced`: cfx-server, for FiveM on GTA V Enhanced (early access, no RedM). Cfx.re only offers its current build, so `FIVEM_VERSION` is ignored.
+
+Players on one edition can not join a server running the other.
 
 The `FIVEM_VERSION` variable.
 
-* Defaults to `latest` which is the latest recommended
-* Can be set to a specific version Ex. `2431-350dd7bd5c0176216c38625ad5b1108ead44674d`.
+* Defaults to `recommended`. `latest` is also accepted.
+* Can be set to a specific build that Cfx.re still offers Ex. `38435`. Other builds fall back to `recommended`.
 
-The `DOWNLOAD_URL` only needs to be used if they turn on ddos protection. The variable needs to point to a `fx.tar.xz` file as I am too lazy to update the entire script.
+The `DOWNLOAD_URL` only needs to be used if they turn on ddos protection. The variable needs to point to a `fx.tar.xz` (legacy) or `cfx-server_linux_x64.tar.xz` (enhanced) file as I am too lazy to update the entire script.
 
 ## txAdmin
 
@@ -48,6 +53,16 @@ For now this is added:
 > Reinstall is needed to write the correct values to files for correct functioning
 > 
 > (if you change Game Name, fivem <-> redm after first install ! )
+
+## Startup command
+
+Two parts of the startup command are workarounds:
+
+* `if ... exec < <(...)` makes Stop work. txAdmin does not read the console, so `quit` is turned into a SIGINT for txAdmin, which then stops the game server. Enhanced without txAdmin ignores commands sent to a terminal by Wings, so it reads them from a pipe.
+* `4</dev/null` keeps txAdmin from hanging at startup on Enhanced when Docker blocks `io_uring`, which it does by default ([citizenfx/rfc#662](https://github.com/citizenfx/rfc/discussions/662)).
+
+> [!NOTE]
+> Servers created before this change keep their old startup command. Update it from the admin area.
 
 ## Server Ports
 
