@@ -8,6 +8,8 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Abiotic Factor](./abiotic_factor)
 
+#### [Alchemy Factory](./alchemy_factory)
+
 #### [Aloft](./aloft)
 
 #### Americas Army
@@ -34,9 +36,13 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Astro Colony](./astro_colony)
 
+#### [Automobilista 2](./automobilista2)
+
 #### [Avorion](./avorion)
 
 #### [Barotrauma](./barotrauma)
+
+#### [Banana Shooter](./banana_shooter)
 
 #### [BATTALION Legacy](./battalion_legacy)
 
@@ -46,6 +52,12 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Black Mesa](./black_mesa)
 
+#### Brickadia
+* [Brickadia](./brickadia)
+* [Omegga](./brickadia/omegga)
+
+#### [Carrier Command 2](./carrier_command_2)
+
 #### [Citadel](./citadel)
 
 #### ClassiCube
@@ -53,9 +65,16 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Clone Hero](./clone_hero)
 
+#### Call of Duty / COD 
+* [IW4X](./cod/iw4x)
+* [Plutonium T5](./cod/plutonium_t5)
+* [Plutonium T6](./cod/plutonium_t6)
+
 #### [Colony Survival](./colony_survival)
 
 #### [Conan Exiles](./conan_exiles)
+
+#### [Conan Exiles Enhanced](./conan_exiles)
 
 #### [Contagion)](./contagion)
 
@@ -75,6 +94,10 @@ Below is a categorized list of games with links to their respective server confi
 #### Cube Engine
 * [AssaultCube](./cubeengine/assaultcube)
 * [Cube 2](./cubeengine/cube2)
+
+#### [Cubic Odyssey](./cubic_odyssey)
+
+#### [Day of Defeat: Source](./day_of_defeat_source)
 
 #### [DayZ](./dayz)
 
@@ -103,6 +126,8 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Fistful of Frags (FoF)](./fof)
 
+### [FortressCraft Evolved](./fortresscraft_evolved) 
+
 #### [Foundry](./foundry)
 
 #### [Foundry Virtual Tabletop (VTT)](./foundry_vtt)
@@ -112,6 +137,9 @@ Below is a categorized list of games with links to their respective server confi
 #### [FTL Tachyon](./ftl_tachyon)
 
 #### [Garry's Mod (GMod)](./gmod)
+
+#### Gen1Recomp
+* [RBYMMOMod](./gen1recomp/rbymmomod)
 
 #### [Ground Branch](./ground_branch)
 
@@ -128,6 +156,7 @@ Below is a categorized list of games with links to their respective server confi
 #### Half-Life Dedicated Server (HLDS)
 * [ReHLDS](./hlds_server/rehlds)
 * [Vanilla](./hlds_server/vanilla)
+* [Half-Life 2: Deathmatch](./half_life_2_deathmatch/)
 
 #### [Hogwarp](./hogwarp)
 
@@ -137,15 +166,23 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Hurtworld](./hurtworld)
 
+#### [Hytale](./hytale)
+
 #### [Icarus](./icarus)
 
 #### [Insurgency: Sandstorm](./insurgency_sandstorm)
 
 #### [IOSoccer](./iosoccer)
 
+#### Just Cause
+* [Just Cause 3](./just_cause/just_cause_3)
+
+
 #### [Killing Floor 2](./killing_floor_2)
 
 #### [Kerbal Space Program (KSP)](./ksp)
+* [Dark Multiplayer](./ksp/DMP)
+* [Luna Multiplayer](./ksp/LMP)
 
 #### [League Sandbox](./leaguesandbox)
 
@@ -156,6 +193,8 @@ Below is a categorized list of games with links to their respective server confi
 #### [Longvinter](./longvinter)
 
 #### [Los Angeles Crimes](./losangelescrimes)
+
+#### [Medieval Engineers](./medieval_engineers)
 
 #### [Midnight Ghost Hunt](./midnight_ghost_hunt)
 
@@ -177,7 +216,10 @@ Below is a categorized list of games with links to their respective server confi
   * [CurseForge](./minecraft/java/curseforge)
   * [Fabric](./minecraft/java/fabric)
   * [Forge](./minecraft/java/forge)
+  * [GT:NH](./minecraft/java/gtnh)
+  * [Leaf](./minecraft/java/leaf)
   * [Technic](./minecraft/java/technic)
+  * [Youer](./minecraft/java/youer)
 
 #### [Minetest](./minetest)
 
@@ -197,6 +239,8 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Neverwinter Nights: Enhanced Edition](./neverwinter_nights_ee)
 
+#### [Nightingale](./Nightingale)
+
 #### [Night of the Dead](./night_of_the_dead)
 
 #### [No More Room in Hell (NMRIH)](./nmrih)
@@ -206,6 +250,8 @@ Below is a categorized list of games with links to their respective server confi
 #### [No Love Lost](./no_love_lost)
 
 #### [No One Survived](./no_one_survived)
+
+#### [Nuclear Option](./nuclear_option)
 
 #### [Onset](./onset)
 
@@ -228,13 +274,50 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Pavlov VR](./pavlov_vr)
 
-### [SCUM](./scum)
+#### [Renown](./renown)
+
+#### [Romestead](./romestead)
+
+#### [RuneScape: Dragonwilds](./runescape_dragonwilds)
+
+#### [Rust](./rust)
+* [Autowipe](./rust/rust_autowipe)
+* [DepotDownloader](./rust/rust_depotdownloader)
+* [Staging](./rust/rust_staging)
+
+#### [SCUM](./scum)
+
+#### [Plains of Pain](./plains_of_pain)
 
 #### [Puck](./puck)
 
 #### [Sonic Robo Blast 2 (SRB2)](./sonic_robo_blast_2)
 
 #### [Soldat 2](./soldat_2)
+
+#### [Subnautica: Nitrox Mod](./subnautica_nitrox_mod)
+
+#### [StarRupture](./starrupture)
+
+#### [Sunkenland](./sunkenland)
+
+#### [Team Fortress 2](./team_fortress_2)
+
+#### [Voyager of Nera](./voyagers_of_nera)
+
+#### [Windrose](./windrose)
+
+#### [Wine Generic](./wine/generic)
+
+#### [WitcherOnline](./WitcherOnline)
+
+#### [Wolfenstein: Enemy Territory (ET Legacy)](./wolfenstein_enemy_territory/etlegacy)
+
+#### [Wurm Unlimited](./wurm_unlimited)
+
+#### [Xonotic](./xonotic)
+
+
 ---
 
 For detailed configuration files, mod support, or server setup guides, refer to each game's folder. Please submit issues or pull requests for any improvements or additions.
