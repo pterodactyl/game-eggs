@@ -262,6 +262,11 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Romestead](./romestead)
 
+#### [Rust](./rust)
+* [Autowipe](./rust/rust_autowipe)
+* [DepotDownloader](./rust/rust_depotdownloader)
+* [Staging](./rust/rust_staging)
+
 #### [SCUM](./scum)
 
 #### [Plains of Pain](./plains_of_pain)
@@ -272,13 +277,21 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Soldat 2](./soldat_2)
 
+#### [Subnautica: Nitrox Mod](./subnautica_nitrox_mod)
+
+#### [StarRupture](./starrupture)
+
 #### [Sunkenland](./sunkenland)
+
+#### [Team Fortress 2](./team_fortress_2)
 
 #### [Voyager of Nera](./voyagers_of_nera)
 
 #### [Windrose](./windrose)
 
 #### [Wine Generic](./wine/generic)
+
+#### [WitcherOnline](./WitcherOnline)
 
 #### [Wolfenstein: Enemy Territory (ET Legacy)](./wolfenstein_enemy_territory/etlegacy)
 
