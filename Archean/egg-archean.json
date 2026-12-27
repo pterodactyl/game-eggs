@@ -4,60 +4,30 @@
         "version": "PTDL_v2",
         "update_url": null
     },
-    "exported_at": "2024-12-13T16:06:31+00:00",
+    "exported_at": "2025-05-27T09:12:18+00:00",
     "name": "Archean",
-    "author": "tueem@tomatentum.net",
-    "description": "Archean invites you to unleash your creativity alone or with friends in a creative sandbox mode.Design and build vehicles, bases, rockets, space stations and much more using customizable modular blocks.Create unique configurations using components, program their behavior and explore an environment free of constraints.\\nTest your builds, refine your designs and defy the laws of physics.Archean is a game in development focused on engineering and build.",
+    "author": "willinghamnottell@gmail.com",
+    "description": "Archean invites you to unleash your creativity alone or with friends in a creative sandbox mode. Design and build vehicles, bases, rockets, space stations and much more using customizable modular blocks. Create unique configurations using components, program their behavior and explore an environment free of constraints.Test your builds, refine your designs and defy the laws of physics. Archean is a game in development focused on engineering and build.",
     "features": [],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:ubuntu": "ghcr.io\/ptero-eggs\/yolks:ubuntu"
+        "ghcr.io\/pterodactyl\/yolks:ubuntu": "ghcr.io\/pterodactyl\/yolks:ubuntu"
     },
     "file_denylist": [],
-    "startup": "echo \"$ADMINS\" > \"archean-data\/server\/admins.txt\"; cd \/home\/container\/archean-server\/; .\/Archean server",
+    "startup": "cd \/home\/container\/Archean-game; .\/Archean_server",
     "config": {
-        "files": "{\r\n    \"archean-data\/server\/server.ini\": {\r\n        \"parser\": \"ini\",\r\n        \"find\": {\r\n            \"server.server_public_name\": \"{{env.SERVER_NAME}}\",\r\n            \"server.game_mode\": \"{{env.GAME_MODE}}\",\r\n            \"server.server_online\": \"{{env.ONLINE_MODE}}\",\r\n            \"server.max_simultaneous_players\": \"{{env.MAX_PLAYERS}}\",\r\n            \"server.password\": \"{{env.PASSWORD}}\",\r\n            \"networking.listen_port\": \"{{server.build.default.port}}\",\r\n            \"game.spawn\": \"{{env.SPAWN_PLANET}}\",\r\n            \"game.world\": \"{{env.WORLD_NAME}}\",\r\n            \"game.auto_save_interval_seconds\": \"{{env.AUTOSAVE_INTERVAL}}\",\r\n            \"game.updates_per_second\": \"{{env.UPDATES_PER_SECOND}}\",\r\n            \"game.physics_steps_per_update\": \"{{env.PHYSICS_UPDATES_PER_UPDATE}}\"\r\n        }\r\n    }\r\n}",
+        "files": "{\r\n    \"Archean-data\/server\/server.ini\": {\r\n        \"parser\": \"ini\",\r\n        \"find\": {\r\n            \"server.server_public_name\": \"{{env.SERVER_NAME}}\",\r\n            \"server.game_mode\": \"{{env.GAME_MODE}}\",\r\n            \"server.server_online\": \"{{env.ONLINE_MODE}}\",\r\n            \"server.max_simultaneous_players\": \"{{env.MAX_PLAYERS}}\",\r\n            \"server.password\": \"{{env.PASSWORD}}\",\r\n            \"server.accept_remote_connections\": \"yes\",\r\n            \"networking.listen_port\": \"{{server.build.default.port}}\",\r\n            \"game.spawn\": \"{{env.SPAWN_PLANET}}\",\r\n            \"game.world\": \"{{env.WORLD_NAME}}\",\r\n            \"game.auto_save_interval_seconds\": \"{{env.AUTOSAVE_INTERVAL}}\",\r\n            \"game.updates_per_second\": \"{{env.UPDATES_PER_SECOND}}\",\r\n            \"game.physics_steps_per_update\": \"{{env.PHYSICS_UPDATES_PER_UPDATE}}\"\r\n        }\r\n    }\r\n}",
         "startup": "{\r\n    \"done\": \"Server started\"\r\n}",
         "logs": "{}",
         "stop": "^C"
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\n\ncd \/mnt\/server\n\n## add git ending if it's not on the address\nif [[ ${GIT_ADDRESS} != *.git ]]; then\n    GIT_ADDRESS=${GIT_ADDRESS}.git\nfi\n\n## pull git bot repo with update functionality\nif [ \"$(ls -A \/mnt\/server\/archean-server)\" ]; then\n    echo -e \"\/mnt\/server\/archean-server directory is not empty.\"\n    cd archean-server\/\n    if [ -d .git ]; then\n        echo -e \".git directory exists\"\n        if [ -f .git\/config ]; then\n            echo -e \"loading info from git config\"\n            ORIGIN=$(git config --get remote.origin.url)\n        else\n            echo -e \"files found with no git config\"\n            echo -e \"closing out without touching things to not break anything\"\n            exit 10\n        fi\n    fi\n\n    if [ \"${ORIGIN}\" == \"${GIT_ADDRESS}\" ]; then\n        echo \"pulling latest from github\"\n        git pull\n    fi\nelse\n    echo -e \"\/mnt\/server\/archean-server is empty.\\ncloning files into repo\"\n    if [ -z ${BRANCH} ]; then\n        echo -e \"cloning default branch\"\n        git clone --single-branch ${GIT_ADDRESS} archean-server\/\n    else\n        echo -e \"cloning ${BRANCH}'\"\n        git clone --single-branch --branch ${BRANCH} ${GIT_ADDRESS} archean-server\/\n    fi\nfi\n\ncurl -o \"archean-data\/server\/server.ini\" --create-dirs https:\/\/raw.githubusercontent.com\/pelican-eggs\/games-standalone\/refs\/heads\/main\/archean\/server.ini\n\necho ******************************************\necho Installation Completed\necho ******************************************",
-            "container": "ghcr.io\/ptero-eggs\/installers:debian",
+            "script": "#!\/bin\/bash\r\n# steamcmd Base Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n# Image to install with is 'ghcr.io\/pterodactyl\/installers:debian_bookworm'\r\n\r\n##\r\n#\r\n# Variables\r\n# STEAM_USER, STEAM_PASS, STEAM_AUTH - Steam user setup. If a user has 2fa enabled it will most likely fail due to timeout. Leave blank for anon install.\r\n# WINDOWS_INSTALL - if it's a windows server you want to install set to 1\r\n# SRCDS_APPID - steam app id found here - https:\/\/developer.valvesoftware.com\/wiki\/Dedicated_Servers_List\r\n# SRCDS_BETAID - beta branch of a steam app. Leave blank to install normal branch\r\n# SRCDS_BETAPASS - password for a beta branch should one be required during private or closed testing phases.. Leave blank for no password.\r\n# INSTALL_FLAGS - Any additional SteamCMD  flags to pass during install.. Keep in mind that steamcmd auto update process in the docker image might overwrite or ignore these when it performs update on server boot.\r\n# AUTO_UPDATE - Adding this variable to the egg allows disabling or enabling automated updates on boot. Boolean value. 0 to disable and 1 to enable.\r\n#\r\n ##\r\n\r\n# Install packages. Default packages below are not required if using our existing install image thus speeding up the install process.\r\n#apt -y update\r\n#apt -y --no-install-recommends install curl lib32gcc-s1 ca-certificates\r\n\r\n## just in case someone removed the defaults.\r\nif [[ \"${STEAM_USER}\" == \"\" ]] || [[ \"${STEAM_PASS}\" == \"\" ]]; then\r\n    echo -e \"steam user is not set.\\n\"\r\n    echo -e \"Using anonymous user.\\n\"\r\n    STEAM_USER=anonymous\r\n    STEAM_PASS=\"\"\r\n    STEAM_AUTH=\"\"\r\nelse\r\n    echo -e \"user set to ${STEAM_USER}\"\r\nfi\r\n\r\n## download and install steamcmd\r\ncd \/tmp\r\nmkdir -p \/mnt\/server\/steamcmd\r\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\r\ntar -xzvf steamcmd.tar.gz -C \/mnt\/server\/steamcmd\r\nmkdir -p \/mnt\/server\/steamapps # Fix steamcmd disk write error when this folder is missing\r\ncd \/mnt\/server\/steamcmd\r\n\r\n# SteamCMD fails otherwise for some reason, even running as root.\r\n# This is changed at the end of the install process anyways.\r\nchown -R root:root \/mnt\r\nexport HOME=\/mnt\/server\r\n\r\n## install game using steamcmd\r\n.\/steamcmd.sh +force_install_dir \/mnt\/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ \"${WINDOWS_INSTALL}\" == \"1\" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s \"-beta ${SRCDS_BETAID}\" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s \"-betapassword ${SRCDS_BETAPASS}\" ) ${INSTALL_FLAGS} validate +quit ## other flags may be needed depending on install. looking at you cs 1.6\r\n\r\n## set up 32 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk32\r\ncp -v linux32\/steamclient.so ..\/.steam\/sdk32\/steamclient.so\r\n\r\n## set up 64 bit libraries\r\nmkdir -p \/mnt\/server\/.steam\/sdk64\r\ncp -v linux64\/steamclient.so ..\/.steam\/sdk64\/steamclient.so\r\n\r\n## add below your custom commands if needed\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\"",
+            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
             "entrypoint": "bash"
         }
     },
     "variables": [
-        {
-            "name": "Server Name",
-            "description": "The servers name that is, among others, displayed on the public server page.",
-            "env_variable": "SERVER_NAME",
-            "default_value": "",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": "string|required",
-            "field_type": "text"
-        },
-        {
-            "name": "Game Mode",
-            "description": "Changes the servers game mode between adventure and creative.\n0 = creative\n1 = adventure",
-            "env_variable": "GAME_MODE",
-            "default_value": "1",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": "string|in:0,1",
-            "field_type": "text"
-        },
-        {
-            "name": "Online Mode",
-            "description": "Whether the server is publicly discoverable or not.",
-            "env_variable": "ONLINE_MODE",
-            "default_value": "0",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": "boolean",
-            "field_type": "text"
-        },
         {
             "name": "Max Players",
             "description": "The maximum amount of players that can join the server at one time.",
@@ -75,7 +45,37 @@
             "default_value": "",
             "user_viewable": true,
             "user_editable": true,
-            "rules": "required|nullable",
+            "rules": "nullable",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Name",
+            "description": "The servers name that is, among others, displayed on the public server page.",
+            "env_variable": "SERVER_NAME",
+            "default_value": "A Pterodactyl Hosted Server",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "string|required",
+            "field_type": "text"
+        },
+        {
+            "name": "Game Mode",
+            "description": "Changes the servers game mode between adventure and creative.\r\nOFF = creative\r\nON = adventure",
+            "env_variable": "GAME_MODE",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Online Mode",
+            "description": "Whether the server is publicly discoverable or not.",
+            "env_variable": "ONLINE_MODE",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
             "field_type": "text"
         },
         {
@@ -119,16 +119,6 @@
             "field_type": "text"
         },
         {
-            "name": "Admins",
-            "description": "A line-seperated list of steamids from users that should get admin privileges.\nVisit https:\/\/steamid.io to get a steamid.",
-            "env_variable": "ADMINS",
-            "default_value": "",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": "string|nullable",
-            "field_type": "text"
-        },
-        {
             "name": "World name",
             "description": "The name of the world directory to use.",
             "env_variable": "WORLD_NAME",
@@ -139,23 +129,23 @@
             "field_type": "text"
         },
         {
-            "name": "Git Address",
-            "description": "",
-            "env_variable": "GIT_ADDRESS",
-            "default_value": "https:\/\/github.com\/batcholi\/Archean_game_linux.git",
-            "user_viewable": true,
+            "name": "AppID",
+            "description": "SteamCMD App ID",
+            "env_variable": "SRCDS_APPID",
+            "default_value": "3557220",
+            "user_viewable": false,
             "user_editable": false,
-            "rules": "string|required",
+            "rules": "required|string|max:20",
             "field_type": "text"
         },
         {
-            "name": "Branch",
-            "description": "",
-            "env_variable": "BRANCH",
-            "default_value": "alpha",
+            "name": "Auto Update",
+            "description": "This is to auto update the server on start.\r\n\r\nOptions are 0 or 1\r\nDefault is 1",
+            "env_variable": "AUTO_UPDATE",
+            "default_value": "1",
             "user_viewable": true,
-            "user_editable": false,
-            "rules": "string|required",
+            "user_editable": true,
+            "rules": "required|boolean",
             "field_type": "text"
         }
     ]

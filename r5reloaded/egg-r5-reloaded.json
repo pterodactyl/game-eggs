@@ -4,16 +4,16 @@
         "version": "PTDL_v2",
         "update_url": null
     },
-    "exported_at": "2025-02-20T14:01:00+00:00",
+    "exported_at": "2026-02-01T03:48:16+00:00",
     "name": "R5Reloaded",
     "author": "eggs@purpleflaghosting.com",
     "description": "R5Reloaded - Modded Apex Legends server",
     "features": [],
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:wine_latest": "ghcr.io\/ptero-eggs\/yolks:wine_latest"
+        "ghcr.io\/pterodactyl\/yolks:wine_latest": "ghcr.io\/pterodactyl\/yolks:wine_latest"
     },
     "file_denylist": [],
-    "startup": "wine64 r5apex_ds.exe -noconsole -port {{SERVER_PORT}} +launchplaylist \"{{PLAYLIST}}\" +hostname \"{{SERVER_NAME}}\" {{ARGS}}",
+    "startup": "wine r5apex_ds.exe -noconsole -port {{SERVER_PORT}} +launchplaylist \"{{PLAYLIST}}\" +hostname \"{{SERVER_NAME}}\" {{ARGS}}",
     "config": {
         "files": "{}",
         "startup": "{\"done\":\":Installed NetKey:\"}",
@@ -23,7 +23,7 @@
     "scripts": {
         "installation": {
             "script": "# Update package cache and install 7z\r\napt update\r\napt install p7zip-full -y\r\n\r\n# Change to server directory\r\ncd \/mnt\/server || exit 1\r\n\r\n# Download server file\r\necho \"Downloading: ${DL_URL}\"\r\nwget \"${DL_URL}\" -O server_download.7z\r\n\r\n# Extract\r\necho \"Extracting server files\"\r\n7z x server_download.7z\r\n\r\n# Cleanup\r\necho \"Cleaning up\"\r\nrm server_download.7z",
-            "container": "ghcr.io\/ptero-eggs\/installers:debian",
+            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
             "entrypoint": "bash"
         }
     },
@@ -52,7 +52,7 @@
             "name": "Download URL",
             "description": "URL to download R5Reloaded server build from",
             "env_variable": "DL_URL",
-            "default_value": "https:\/\/cdn.r5r.org\/dedicated_builds\/server_v2.5_r5_745024d1.7z",
+            "default_value": "https:\/\/r5reloaded.com\/server-download",
             "user_viewable": false,
             "user_editable": false,
             "rules": "required|string|max:500",
