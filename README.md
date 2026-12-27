@@ -63,6 +63,8 @@ Below is a categorized list of games with links to their respective server confi
 
 #### Call of Duty / COD 
 * [IW4X](./cod/iw4x)
+* [Plutonium T5](./cod/plutonium_t5)
+* [Plutonium T6](./cod/plutonium_t6)
 
 #### [Colony Survival](./colony_survival)
 
@@ -203,7 +205,10 @@ Below is a categorized list of games with links to their respective server confi
   * [CurseForge](./minecraft/java/curseforge)
   * [Fabric](./minecraft/java/fabric)
   * [Forge](./minecraft/java/forge)
+  * [GT:NH](./minecraft/java/gtnh)
+  * [Leaf](./minecraft/java/leaf)
   * [Technic](./minecraft/java/technic)
+  * [Youer](./minecraft/java/youer)
 
 #### [Minetest](./minetest)
 
@@ -262,6 +267,11 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Romestead](./romestead)
 
+#### [Rust](./rust)
+* [Autowipe](./rust/rust_autowipe)
+* [DepotDownloader](./rust/rust_depotdownloader)
+* [Staging](./rust/rust_staging)
+
 #### [SCUM](./scum)
 
 #### [Plains of Pain](./plains_of_pain)
@@ -285,6 +295,8 @@ Below is a categorized list of games with links to their respective server confi
 #### [Windrose](./windrose)
 
 #### [Wine Generic](./wine/generic)
+
+#### [WitcherOnline](./WitcherOnline)
 
 #### [Wolfenstein: Enemy Territory (ET Legacy)](./wolfenstein_enemy_territory/etlegacy)
 

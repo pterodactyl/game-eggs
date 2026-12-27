@@ -10,7 +10,7 @@
     "description": "An egg designed to allow support for Proximity Chat in Among Us using BetterCrewLink Server",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:nodejs_16": "ghcr.io\/ptero-eggs\/yolks:nodejs_16"
+        "ghcr.io\/pterodactyl\/yolks:nodejs_16_debian": "ghcr.io\/pterodactyl\/yolks:nodejs_16_debian"
     },
     "file_denylist": [],
     "startup": "yarn start",
