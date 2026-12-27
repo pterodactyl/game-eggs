@@ -58,19 +58,7 @@ This method uses the Pterodactyl Panel and DSSettings.txt for all configuration.
 
 > ⚠️ **Warning:** Anyone who knows your IP and port can join your server if no password is set!
 
-#### Automatic Setup (Recommended)
-
-If you set the `[SERVER] Admin Password` and `[SERVER] Player Password` variables in the **Startup** tab before installing the server, the password files will be created automatically during installation.
-
-#### Manual Setup
-
-If you didn't set passwords during installation, you can create them manually:
-
-1. Visit https://starrupture-utilities.com/passwords
-2. Generate both an Admin password and a Player password
-3. Create `Password.json` in the root of the container (`/home/container/`) and paste the generated content
-4. Create `PlayerPassword.json` in the root of the container (`/home/container/`) and paste the generated content
-5. Start the server
+Set both passwords from the game: start the server, open **Manage Server** in the StarRupture client, connect, set an **Admin Password**, then click **Change Password** to set the join password.
 
 ### Save Game Settings
 
