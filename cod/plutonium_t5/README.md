@@ -39,7 +39,7 @@ Create a server key at https://platform.plutonium.pw/serverkeys and set it in th
 - Minimum **2 GB RAM** and **15 GB storage** recommended
 - Game files are downloaded via SteamCMD using your Steam credentials (Windows depot for Wine)
 - Plutonium client files are downloaded automatically during installation via [plutonium-updater](https://github.com/mxve/plutonium-updater.rs)
-- The server runs under Wine using 1st-party `ghcr.io/ptero-eggs/yolks:wine_*` images
+- The server runs under Wine using `ghcr.io/pterodactyl/yolks:wine_*` images
 - Enable **Auto Update** to keep Plutonium client files current on each server start
 - Reinstall the server to re-download or validate game files from Steam
 
