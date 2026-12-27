@@ -17,9 +17,7 @@ The egg exposes the hub's primary environment variables:
 | Variable | Default | Description |
 |---|---:|---|
 | `RBY_MMO_MAX` | `4` | Maximum players, 2–64 |
-| `RBY_MMO_PORT` | `7788` | Hub port |
 | `RBY_MMO_LOG_LEVEL` | `info` | Hub log level |
-| `RBY_MMO_GENERATION` | `1` | `1` = RBY, `2` = GSC |
 | `RBY_MMO_GENERATION` | `1` | `1` = RBY, `2` = GSC |
 | `SERVER_JOIN_CODE` | `(blank)` | Optional 6-character alphanumeric join code. Leave blank to generate a code automatically |
 

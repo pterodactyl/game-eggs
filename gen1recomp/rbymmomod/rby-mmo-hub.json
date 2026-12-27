@@ -10,20 +10,20 @@
     "description": "Standalone RBY MMO Hub server. Requires Node.js 22+.\r\n\r\nKanto, but your friends are in it.\r\n\r\nOther trainers walk the same routes you do \u2014 real sprites, names over their heads, a line in the corner when they talk. Bump into someone outside Viridian and trade on the spot. Or throw down, right there on the grass.\r\n\r\nA multiplayer mod for Gen1Recomp.",
     "features": [],
     "docker_images": {
-        "ghcr.io\/parkervcp\/yolks:nodejs_22": "ghcr.io\/parkervcp\/yolks:nodejs_22"
+        "ghcr.io\/pterodactyl\/yolks:nodejs_22": "ghcr.io\/pterodactyl\/yolks:nodejs_22"
     },
     "file_denylist": [],
-    "startup": "[ -f config.json ] || node server\/bin\/rby-mmo-hub.js init --yes ${SERVER_JOIN_CODE:+--code \"$SERVER_JOIN_CODE\"}; node server\/bin\/rby-mmo-hub.js start",
+    "startup": "export RBY_MMO_PORT={{SERVER_PORT}}; [ -f config.json ] || node server\/bin\/rby-mmo-hub.js init --yes ${SERVER_JOIN_CODE:+--code \"$SERVER_JOIN_CODE\"}; node server\/bin\/rby-mmo-hub.js start",
     "config": {
         "files": "{}",
-        "startup": "{}",
+        "startup": "{\r\n    \"done\": \"RBY MMO hub listening\"\r\n}",
         "logs": "{}",
         "stop": "^C"
     },
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\r\nset -e\r\n\r\ncd \/mnt\/server\r\n\r\necho \"Downloading RBY MMO Hub...\"\r\n\r\nif [ -d .git ]; then\r\n    echo \"Existing repository found, updating...\"\r\n    git pull --ff-only\r\nelse\r\n    git clone --depth 1 https:\/\/github.com\/alamops\/RBYMMOMod.git .\r\nfi\r\n\r\nif [ ! -f server\/bin\/rby-mmo-hub.js ]; then\r\n    echo \"ERROR: RBY MMO Hub executable was not found.\"\r\n    exit 1\r\nfi\r\n\r\necho \"RBY MMO Hub installation complete.\"",
-            "container": "ghcr.io\/parkervcp\/installers:debian",
+            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
             "entrypoint": "\/bin\/bash"
         }
     },
@@ -36,16 +36,6 @@
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|integer|min:2|max:64",
-            "field_type": "text"
-        },
-        {
-            "name": "Server Port",
-            "description": "Port the RBY MMO Hub listens on inside the container.",
-            "env_variable": "RBY_MMO_PORT",
-            "default_value": "7788",
-            "user_viewable": true,
-            "user_editable": false,
-            "rules": "required|integer|min:1|max:65535",
             "field_type": "text"
         },
         {
