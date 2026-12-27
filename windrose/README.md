@@ -29,6 +29,7 @@ If invite-code connections fail with errors similar to:
 ```text
 Cannot resolve addresses for host <hostname>. Status message Host not found.
 Error on getting local ICE candidates for BL.
+```
 
 set the P2P Proxy Address variable to the server public IP or allocation IP instead of 127.0.0.1.
 

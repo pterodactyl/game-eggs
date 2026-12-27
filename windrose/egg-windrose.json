@@ -107,7 +107,7 @@
             "default_value": "127.0.0.1",
             "user_viewable": true,
             "user_editable": true,
-            "rules": "required|string",
+            "rules": "required|ip",
             "field_type": "text"
         },
         {
