@@ -11,10 +11,6 @@ ragecoop Drive around the interstate with your buddy, enjoy GTAs environment, ma
 [Rage MP](https://rage.mp/)
 RAGE Multiplayer is an multiplayer modification for Grand Theft Auto V that is alternative to GTA Online.
 
-[alt:V](https://altv.mp)
-alt:V Multiplayer a third-party multiplayer modification for Grand Theft Auto: V
-
-
 ## San Andreas
 
 [GTA SA:MP](https://www.sa-mp.com/)

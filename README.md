@@ -144,7 +144,6 @@ Below is a categorized list of games with links to their respective server confi
 #### [Ground Branch](./ground_branch)
 
 #### Grand Theft Auto (GTA)
-* [AltV](./gta/altv)
 * [FiveM](./gta/fivem)
 * [GTAC](./gta/gtac)
 * [Multi Theft Auto: SA (MTA:SA)](./gta/mtasa)
