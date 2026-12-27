@@ -6,9 +6,9 @@ This egg provides an easy way to deploy the **LunaMultiplayer dedicated server**
 
 ---
 ## Installing
-When you want to use version < 0.9.2, use .Net 5 docker image.  
-When you want to use  ≥ 0.9.2, use .Net 6 docker image.  
-When you want to use Nightly build use .net 10 docker image.  
+- Version 0.29.0 and older: use the .NET 5 docker image.
+- Version 0.29.1 and newer: use the .NET 6 docker image (default).
+- Version 0.30 builds (currently pre-release): use the .NET 10 docker image.
 
 ## Server Ports
 | Port | Default | Description |
