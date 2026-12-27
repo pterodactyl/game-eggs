@@ -5,6 +5,10 @@
 This egg provides an easy way to deploy the **LunaMultiplayer dedicated server** using Pterodactyl.
 
 ---
+## Installing
+- Version 0.29.0 and older: use the .NET 5 docker image.
+- Version 0.29.1 and newer: use the .NET 6 docker image (default).
+- Version 0.30 builds (currently pre-release): use the .NET 10 docker image.
 
 ## Server Ports
 | Port | Default | Description |
