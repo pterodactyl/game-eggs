@@ -206,6 +206,7 @@ Below is a categorized list of games with links to their respective server confi
   * [Fabric](./minecraft/java/fabric)
   * [Forge](./minecraft/java/forge)
   * [GT:NH](./minecraft/java/gtnh)
+  * [Leaf](./minecraft/java/leaf)
   * [Technic](./minecraft/java/technic)
   * [Youer](./minecraft/java/youer)
 
