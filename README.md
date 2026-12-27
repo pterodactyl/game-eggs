@@ -278,6 +278,8 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Romestead](./romestead)
 
+#### [RuneScape: Dragonwilds](./runescape_dragonwilds)
+
 #### [Rust](./rust)
 * [Autowipe](./rust/rust_autowipe)
 * [DepotDownloader](./rust/rust_depotdownloader)
