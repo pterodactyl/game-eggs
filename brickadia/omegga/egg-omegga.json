@@ -12,7 +12,7 @@
         "steam_disk_space"
     ],
     "docker_images": {
-        "SteamCMD Debian": "ghcr.io\/ptero-eggs\/steamcmd:debian"
+        "SteamCMD Debian": "ghcr.io\/pterodactyl\/steamcmd:debian"
     },
     "file_denylist": [],
     "startup": "export PATH=\/home\/container\/node\/bin:$PATH; if [ \"{{OMEGGA_UPDATE}}\" == \"1\" ]; then npm install --no-audit --no-fund --prefix \/home\/container omegga@{{OMEGGA_VERSION}} || echo \"!> Could not reach npm, starting the omegga already installed\"; fi; BRICKADIA_PORT={{SERVER_PORT}} OMEGGA_UI_HOST={{SERVER_IP}} .\/node_modules\/.bin\/omegga {{OMEGGA_FLAGS}}",
@@ -25,7 +25,7 @@
     "scripts": {
         "installation": {
             "script": "#!\/bin\/bash\n# Brickadia (Omegga) Installation Script\n#\n# Server Files: \/mnt\/server\n#\n# Omegga is a node application that installs and runs Brickadia itself, so this\n# installs node and omegga, then hands the game over to omegga. It updates the\n# game the same way once the server is running, saving and restoring the server\n# around the restart.\n\n##\n#\n# Variables\n# NODE_VERSION: node release to install, from https:\/\/nodejs.org\/dist\n# OMEGGA_VERSION: npm version or tag of omegga to install\n#\n ##\n\nset -eo pipefail\n\n# omegga resolves its config dir, data\/, and plugins\/ relative to $HOME and the\n# working directory, so both have to point at the mounted volume.\nexport HOME=\/mnt\/server\ncd \/mnt\/server\n\n## install node, which no installer image ships\necho -e \"Installing node v${NODE_VERSION}\\n\"\ncurl -sSL -o node.tar.gz \"https:\/\/nodejs.org\/dist\/v${NODE_VERSION}\/node-v${NODE_VERSION}-linux-x64.tar.gz\"\nmkdir -p node\ntar -xzf node.tar.gz -C node --strip-components=1\nrm node.tar.gz\nexport PATH=\/mnt\/server\/node\/bin:${PATH}\n\n## install omegga\necho -e \"Installing omegga@${OMEGGA_VERSION}\\n\"\nnpm_config_cache=\/mnt\/server\/.npm-install npm install --no-audit --no-fund --prefix \/mnt\/server \"omegga@${OMEGGA_VERSION}\"\nrm -rf \/mnt\/server\/.npm-install\n\n## omegga writes these on the first start; writing the config here makes it\n## editable from the file manager before that\nif [ -f omegga-config.yml ]; then\n    echo \"omegga-config.yml already exists, leaving it alone\"\nelse\n    cat > omegga-config.yml <<'YML'\nomegga:\n  webui: true\n  https: true\n  port: 8080\nserver:\n  port: 7777\n  map: Plate\nYML\nfi\nmkdir -p plugins data\/Saved\/Builds\n\n## omegga installs SteamCMD and the game itself, and updates them the same way\n## once the server is running\necho -e \"Installing Brickadia\\n\"\n.\/node_modules\/.bin\/omegga download\n\n## install end\necho \"-----------------------------------------\"\necho \"Installation completed...\"\necho \"-----------------------------------------\"\n",
-            "container": "ghcr.io\/ptero-eggs\/installers:debian",
+            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
             "entrypoint": "bash"
         }
     },
