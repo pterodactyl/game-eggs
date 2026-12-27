@@ -4,25 +4,25 @@
         "version": "PTDL_v2",
         "update_url": null
     },
-    "exported_at": "2025-10-20T20:14:27+02:00",
+    "exported_at": "2026-12-21T21:02:10-05:00",
     "name": "FiveM",
     "author": "parker@parkervcp.com",
-    "description": "A new FiveM \/RedM egg for the latest builds due to recent changes in FiveM",
+    "description": "FiveM \/ RedM server, Legacy (FXServer) or GTA V Enhanced (cfx-server).",
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "ghcr.io\/pterodactyl\/yolks:debian_bookworm"
     },
     "file_denylist": [],
-    "startup": "$(pwd)\/alpine\/opt\/cfx-server\/ld-musl-x86_64.so.1 --library-path \"$(pwd)\/alpine\/usr\/lib\/v8\/:$(pwd)\/alpine\/lib\/:$(pwd)\/alpine\/usr\/lib\/\" -- $(pwd)\/alpine\/opt\/cfx-server\/FXServer +set citizen_dir $(pwd)\/alpine\/opt\/cfx-server\/citizen\/ +set sv_licenseKey {{FIVEM_LICENSE}} +set steam_webApiKey {{STEAM_WEBAPIKEY}} +set sv_maxplayers {{MAX_PLAYERS}} $( [ \"$TXADMIN_ENABLE\" == \"1\" ] || printf %s '+exec server.cfg' )",
+    "startup": "if [ \"$TXADMIN_ENABLE\" == \"1\" ]; then exec < <(trap '' INT; while read -r l; do [ \"$l\" == quit ] && pkill -INT -P $$; done); elif [ -e .\/alpine\/opt\/cfx-server\/cfx-server ]; then exec < <(cat); fi; $( [ -e .\/alpine\/opt\/cfx-server\/cfx-server ] && echo \"$(pwd)\/alpine\/lib\/ld-musl-x86_64.so.1 --library-path $(pwd)\/alpine\/lib\/:$(pwd)\/alpine\/usr\/lib\/ -- $(pwd)\/alpine\/opt\/cfx-server\/cfx-server\" || echo \"$(pwd)\/alpine\/opt\/cfx-server\/ld-musl-x86_64.so.1 --library-path $(pwd)\/alpine\/usr\/lib\/v8\/:$(pwd)\/alpine\/lib\/:$(pwd)\/alpine\/usr\/lib\/ -- $(pwd)\/alpine\/opt\/cfx-server\/FXServer\" ) +set citizen_dir $(pwd)\/alpine\/opt\/cfx-server\/citizen\/ +set sv_licenseKey {{FIVEM_LICENSE}} +set steam_webApiKey {{STEAM_WEBAPIKEY}} +set sv_maxplayers {{MAX_PLAYERS}} $( [ \"$TXADMIN_ENABLE\" == \"1\" ] || printf %s '+exec server.cfg' ) 4<\/dev\/null",
     "config": {
-        "files": "{\r\n    \"server.cfg\": {\r\n        \"parser\": \"file\",\r\n        \"find\": {\r\n            \"endpoint_add_tcp\": \"endpoint_add_tcp \\\"0.0.0.0:{{server.build.default.port}}\\\"\",\r\n            \"endpoint_add_udp\": \"endpoint_add_udp \\\"0.0.0.0:{{server.build.default.port}}\\\"\",\r\n            \"sv_hostname\": \"sv_hostname \\\"{{server.build.env.SERVER_HOSTNAME}}\\\"\",\r\n            \"set sv_licenseKey\": \"set sv_licenseKey {{server.build.env.FIVEM_LICENSE}}\",\r\n            \"set steam_webApiKey\": \"set steam_webApiKey {{server.build.env.STEAM_WEBAPIKEY}}\",\r\n            \"sv_maxclients\": \"sv_maxclients {{server.build.env.MAX_PLAYERS}}\"\r\n        }\r\n    }\r\n}",
-        "startup": "{\r\n    \"done\": \"succeeded. Welcome!\"\r\n}",
+        "files": "{\n    \"server.cfg\": {\n        \"parser\": \"file\",\n        \"find\": {\n            \"endpoint_add_tcp\": \"endpoint_add_tcp \\\"0.0.0.0:{{server.build.default.port}}\\\"\",\n            \"endpoint_add_udp\": \"endpoint_add_udp \\\"0.0.0.0:{{server.build.default.port}}\\\"\",\n            \"sv_hostname\": \"sv_hostname \\\"{{server.build.env.SERVER_HOSTNAME}}\\\"\",\n            \"set sv_licenseKey\": \"set sv_licenseKey {{server.build.env.FIVEM_LICENSE}}\",\n            \"set steam_webApiKey\": \"set steam_webApiKey {{server.build.env.STEAM_WEBAPIKEY}}\",\n            \"sv_maxclients\": \"sv_maxclients {{server.build.env.MAX_PLAYERS}}\"\n        }\n    }\n}",
+        "startup": "{\n    \"done\": [\n        \"succeeded. Welcome!\",\n        \"All ready! Please access\",\n        \"Started resource\"\n    ]\n}",
         "logs": "{}",
         "stop": "quit"
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/bash\r\n# FiveM Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\napt update -y\r\napt install -y tar xz-utils file jq\r\n\r\nmkdir -p \/mnt\/server\/resources\r\n\r\ncd \/mnt\/server\r\n\r\necho \"updating citizenfx resource files\"\r\ngit clone https:\/\/github.com\/citizenfx\/cfx-server-data.git \/tmp\r\ncp -Rf \/tmp\/resources\/* resources\/\r\n\r\nRELEASE_PAGE=$(curl -sSL https:\/\/runtime.fivem.net\/artifacts\/fivem\/build_proot_linux\/master\/)\r\nCHANGELOGS_PAGE=$(curl -sSL https:\/\/changelogs-live.fivem.net\/api\/changelog\/versions\/linux\/server)\r\n\r\nif [[ \"${FIVEM_VERSION}\" == \"recommended\" ]] || [[ -z ${FIVEM_VERSION} ]]; then\r\n  DOWNLOAD_LINK=$(echo $CHANGELOGS_PAGE | jq -r '.recommended_download')\r\nelif [[ \"${FIVEM_VERSION}\" == \"latest\" ]]; then\r\n  DOWNLOAD_LINK=$(echo $CHANGELOGS_PAGE | jq -r '.latest_download')\r\nelse\r\n  VERSION_LINK=$(echo -e \"${RELEASE_PAGE}\" | grep -Eo '\".*\/*.tar.xz\"' | grep -Eo '\".*\/*.tar.xz\"' | sed 's\/\\\"\/\/g'  | sed 's\/\\.\\\/\/\/1' | grep -i \"${FIVEM_VERSION}\" | grep -o =.* |  tr -d '=')\r\n  if [[ \"${VERSION_LINK}\" == \"\" ]]; then\r\n    echo -e \"defaulting to recommedned as the version requested was invalid.\"\r\n    DOWNLOAD_LINK=$(echo $CHANGELOGS_PAGE | jq -r '.recommended_download')\r\n  else\r\n    DOWNLOAD_LINK=$(echo https:\/\/runtime.fivem.net\/artifacts\/fivem\/build_proot_linux\/master\/${VERSION_LINK})\r\n  fi\r\nfi\r\n\r\nif [ ! -z \"${DOWNLOAD_URL}\" ]; then\r\n  if curl --output \/dev\/null --silent --head --fail ${DOWNLOAD_URL}; then\r\n    echo -e \"link is valid. setting download link to ${DOWNLOAD_URL}\"\r\n    DOWNLOAD_LINK=${DOWNLOAD_URL}\r\n  else\r\n    echo -e \"link is invalid closing out\"\r\n    exit 2\r\n  fi\r\nfi\r\n\r\necho -e \"Running curl -sSL ${DOWNLOAD_LINK} -o ${DOWNLOAD_LINK##*\/}\"\r\n\r\ncurl -sSL ${DOWNLOAD_LINK} -o ${DOWNLOAD_LINK##*\/}\r\n\r\necho \"Extracting fivem files\"\r\n\r\nFILETYPE=$(file -F ',' ${DOWNLOAD_LINK##*\/} | cut -d',' -f2 | cut -d' ' -f2)\r\nif [ \"$FILETYPE\" == \"gzip\" ]; then\r\n  tar xzvf ${DOWNLOAD_LINK##*\/}\r\nelif [ \"$FILETYPE\" == \"Zip\" ]; then\r\n  unzip ${DOWNLOAD_LINK##*\/}\r\nelif [ \"$FILETYPE\" == \"XZ\" ]; then\r\n  tar xvf ${DOWNLOAD_LINK##*\/}\r\nelse\r\n  echo -e \"unknown filetype. Exiting\"\r\n  exit 2\r\nfi\r\n\r\nrm -rf ${DOWNLOAD_LINK##*\/} run.sh\r\n\r\nif [ -e server.cfg ]; then\r\n  echo \"Skipping downloading default server config file as one already exists\"\r\nelse\r\n  echo \"Downloading default fivem config\"\r\n  curl https:\/\/raw.githubusercontent.com\/ptero-eggs\/game-eggs\/main\/gta\/fivem\/server.cfg >>server.cfg\r\nfi\r\n\r\n# Map GAME_NAME to GAME_TYPE before writing to server.cfg\r\nif [ \"${TXHOST_GAME_NAME}\" == \"fivem\" ]; then\r\n    GAME_TYPE=\"gta5\"\r\nelif [ \"${TXHOST_GAME_NAME}\" == \"redm\" ]; then\r\n    GAME_TYPE=\"rdr3\"\r\nelse\r\n    echo \"Invalid GAME_NAME specified: ${TXHOST_GAME_NAME}\"\r\n    exit 1\r\nfi    \r\n\r\nCFG_FILE=\"server.cfg\"\r\n\r\n# Only proceed if server.cfg exists\r\nif [ -f \"$CFG_FILE\" ]; then\r\n    # Remove old gamename block: comment and actual line\r\n    sed -i '\/^# set gamename\/,+1d' \"$CFG_FILE\"\r\n\r\n    # Append clean new block\r\n    {\r\n        echo \"# set gamename\"\r\n        echo \"set gamename \\\"${GAME_TYPE}\\\"\"\r\n    } >> \"$CFG_FILE\"\r\nelse\r\n    echo \"Warning: $CFG_FILE not found. Skipping gamename insertion.\"\r\nfi\r\n\r\nmkdir -p logs\/\r\n\r\necho \"install complete\"",
+            "script": "#!\/bin\/bash\n# FiveM \/ RedM installation script, Legacy (FXServer) or GTA V Enhanced (cfx-server).\n#\n# Server Files: \/mnt\/server\n#\n# Download links come from Cfx.re itself:\n#  - Legacy recommended\/latest: https:\/\/changelogs-live.fivem.net\/api\/changelog\/versions\/linux\/server\n#  - Enhanced, and older Legacy builds: the JSON embedded in https:\/\/docs.fivem.net\/docs\/server-download\/\n#    (Enhanced has no changelog API and only one build at a time).\napt update -y\napt install -y tar xz-utils file jq curl git perl\n\nmkdir -p \/mnt\/server\/resources\ncd \/mnt\/server || exit 1\n\nEDITION=\"${FIVEM_EDITION:-legacy}\"\nif [[ \"${EDITION}\" != \"legacy\" && \"${EDITION}\" != \"enhanced\" ]]; then\n    echo \"Invalid edition: ${EDITION} (expected legacy or enhanced)\"\n    exit 1\nfi\n\n# Map GAME_NAME to GAME_TYPE before writing to server.cfg\nif [ \"${TXHOST_GAME_NAME}\" == \"fivem\" ]; then\n    GAME_TYPE=\"gta5\"\nelif [ \"${TXHOST_GAME_NAME}\" == \"redm\" ]; then\n    GAME_TYPE=\"rdr3\"\nelse\n    echo \"Invalid GAME_NAME specified: ${TXHOST_GAME_NAME}\"\n    exit 1\nfi\n\nif [[ \"${EDITION}\" == \"enhanced\" && \"${GAME_TYPE}\" == \"rdr3\" ]]; then\n    echo \"The Enhanced edition is for GTA V only: set Game Name to fivem, or the edition to legacy.\"\n    exit 1\nfi\n\necho \"updating citizenfx resource files\"\nrm -rf \/tmp\/cfx-server-data\ngit clone --depth 1 https:\/\/github.com\/citizenfx\/cfx-server-data.git \/tmp\/cfx-server-data\ncp -Rf \/tmp\/cfx-server-data\/resources\/* resources\/\n\n# The download page's data: {\"enhanced\":{\"linux\":[...]},\"legacy\":{\"recommended\":{\"linux\":[...]},\"latest\":{\"linux\":[...]}}}\ndownload_page_data() {\n    curl -sSL https:\/\/docs.fivem.net\/docs\/server-download\/ \\\n        | perl -0ne 'print $1 if \/<script id=\"__NEXT_DATA__\"[^>]*>(.*?)<\\\/script>\/s' \\\n        | jq -c '.props.pageProps'\n}\n\nDOWNLOAD_LINK=\"\"\nif [[ \"${EDITION}\" == \"enhanced\" ]]; then\n    PAGE=$(download_page_data)\n    DOWNLOAD_LINK=$(printf %s \"${PAGE}\" | jq -r '.enhanced.linux[0].downloadURL \/\/ empty')\n    BUILD=$(printf %s \"${PAGE}\" | jq -r '.enhanced.linux[0].subtitle \/\/ empty')\n    if [[ -n \"${FIVEM_VERSION}\" && \"${FIVEM_VERSION}\" != \"recommended\" && \"${FIVEM_VERSION}\" != \"latest\" ]]; then\n        echo \"Enhanced offers only its current build (${BUILD}): the version ${FIVEM_VERSION} is ignored.\"\n    fi\n    echo \"Enhanced ${BUILD}\"\nelse\n    CHANGELOGS_PAGE=$(curl -sSL https:\/\/changelogs-live.fivem.net\/api\/changelog\/versions\/linux\/server)\n    if [[ \"${FIVEM_VERSION}\" == \"recommended\" ]] || [[ -z ${FIVEM_VERSION} ]]; then\n        DOWNLOAD_LINK=$(printf %s \"${CHANGELOGS_PAGE}\" | jq -r '.recommended_download')\n    elif [[ \"${FIVEM_VERSION}\" == \"latest\" ]]; then\n        DOWNLOAD_LINK=$(printf %s \"${CHANGELOGS_PAGE}\" | jq -r '.latest_download')\n    else\n        # A build number, or the old \"6013-d8ae\u2026\" form: the number before the dash names the build.\n        WANTED=\"${FIVEM_VERSION%%-*}\"\n        DOWNLOAD_LINK=$(download_page_data | jq -r --arg build \"build ${WANTED}\" \\\n            '[.legacy.latest.linux[], .legacy.recommended.linux[]] | map(select(.subtitle == $build)) | .[0].downloadURL \/\/ empty')\n        if [[ -z \"${DOWNLOAD_LINK}\" ]]; then\n            echo -e \"defaulting to recommended as the version requested was invalid or is no longer offered.\"\n            DOWNLOAD_LINK=$(printf %s \"${CHANGELOGS_PAGE}\" | jq -r '.recommended_download')\n        fi\n    fi\nfi\n\nif [ -n \"${DOWNLOAD_URL}\" ]; then\n    if curl --output \/dev\/null --silent --head --fail \"${DOWNLOAD_URL}\"; then\n        echo -e \"link is valid. setting download link to ${DOWNLOAD_URL}\"\n        DOWNLOAD_LINK=${DOWNLOAD_URL}\n    else\n        echo -e \"link is invalid closing out\"\n        exit 2\n    fi\nfi\n\nif [[ -z \"${DOWNLOAD_LINK}\" || \"${DOWNLOAD_LINK}\" == \"null\" ]]; then\n    echo \"Could not find a download link for ${EDITION}. Exiting\"\n    exit 2\nfi\n\nARCHIVE=\"${DOWNLOAD_LINK##*\/}\"\necho -e \"Running curl -sSL ${DOWNLOAD_LINK} -o ${ARCHIVE}\"\ncurl -sSL \"${DOWNLOAD_LINK}\" -o \"${ARCHIVE}\" || { echo \"Download failed\"; exit 2; }\n\n# The binaries of the other edition (or of the previous build) must not stay next to the new ones.\nrm -rf alpine\n\necho \"Extracting fivem files\"\nFILETYPE=$(file -F ',' \"${ARCHIVE}\" | cut -d',' -f2 | cut -d' ' -f2)\nif [ \"$FILETYPE\" == \"gzip\" ]; then\n    tar xzf \"${ARCHIVE}\"\nelif [ \"$FILETYPE\" == \"Zip\" ]; then\n    unzip -o \"${ARCHIVE}\"\nelif [ \"$FILETYPE\" == \"XZ\" ]; then\n    tar xf \"${ARCHIVE}\"\nelse\n    echo -e \"unknown filetype. Exiting\"\n    exit 2\nfi\n\nrm -rf \"${ARCHIVE}\" run.sh\n\nif [[ \"${EDITION}\" == \"enhanced\" && ! -e alpine\/opt\/cfx-server\/cfx-server ]]; then\n    echo \"The archive has no alpine\/opt\/cfx-server\/cfx-server: its layout changed. Exiting\"\n    exit 2\nfi\nif [[ \"${EDITION}\" == \"legacy\" && ! -e alpine\/opt\/cfx-server\/FXServer ]]; then\n    echo \"The archive has no alpine\/opt\/cfx-server\/FXServer: its layout changed. Exiting\"\n    exit 2\nfi\n\nif [ -e server.cfg ]; then\n    echo \"Skipping downloading default server config file as one already exists\"\nelse\n    echo \"Downloading default fivem config\"\n    curl https:\/\/raw.githubusercontent.com\/ptero-eggs\/game-eggs\/main\/gta\/fivem\/server.cfg >>server.cfg\nfi\n\nCFG_FILE=\"server.cfg\"\n\n# Only proceed if server.cfg exists\nif [ -f \"$CFG_FILE\" ]; then\n    # Remove old gamename block: comment and actual line\n    sed -i '\/^# set gamename\/,+1d' \"$CFG_FILE\"\n\n    # Append clean new block (Enhanced is still gta5: txAdmin requires it)\n    {\n        echo \"# set gamename\"\n        echo \"set gamename \\\"${GAME_TYPE}\\\"\"\n    } >> \"$CFG_FILE\"\nelse\n    echo \"Warning: $CFG_FILE not found. Skipping gamename insertion.\"\nfi\n\nmkdir -p logs\/\n\necho \"install complete (${EDITION})\"\n",
             "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
             "entrypoint": "bash"
         }
@@ -60,7 +60,7 @@
         },
         {
             "name": "fivem version",
-            "description": "The fivem version that is to be installed. Invalid versions will default to recommended.\r\n\r\nAn example is `6013-d8ae399d15680da569022f57ab7f2474d307c821`\r\n\r\nYou can get the latest version from here - https:\/\/runtime.fivem.net\/artifacts\/fivem\/build_proot_linux\/master\/",
+            "description": "Legacy only: recommended, latest, or a build number such as 38435 (the old 6013-d8ae\u2026 form works too). Builds that Cfx.re no longer offers fall back to recommended.\n\nEnhanced always installs its current build.",
             "env_variable": "FIVEM_VERSION",
             "default_value": "recommended",
             "user_viewable": true,
@@ -70,7 +70,7 @@
         },
         {
             "name": "Download Link",
-            "description": "This is the link to download fivem from. This is only used in the install script.\r\n\r\nThe file you link to needs to be an fx.tar.zx file.\r\n\r\nExample:\r\nhttps:\/\/runtime.fivem.net\/artifacts\/fivem\/build_proot_linux\/master\/6013-d8ae399d15680da569022f57ab7f2474d307c821\/fx.tar.xz",
+            "description": "This is the link to download the server from. This is only used in the install script, and overrides the edition and version.\n\nThe file you link to needs to be an fx.tar.xz (Legacy) or cfx-server_linux_x64.tar.xz (Enhanced) file.",
             "env_variable": "DOWNLOAD_URL",
             "default_value": "",
             "user_viewable": false,
@@ -90,7 +90,7 @@
         },
         {
             "name": "txAdmin Port",
-            "description": "The port for the txAdmin panel",
+            "description": "The port for the txAdmin panel. It must be one of the server's allocations.",
             "env_variable": "TXHOST_TXA_PORT",
             "default_value": "40120",
             "user_viewable": true,
@@ -100,7 +100,7 @@
         },
         {
             "name": "Enable txadmin",
-            "description": "Enables txadmin.\r\n\r\nset to 1 to enable. (default is 0 for false)",
+            "description": "Enables txadmin.\n\nset to 1 to enable. (default is 0 for false)",
             "env_variable": "TXADMIN_ENABLE",
             "default_value": "0",
             "user_viewable": true,
@@ -110,7 +110,7 @@
         },
         {
             "name": "Game Name",
-            "description": "Restricts to only running either FiveM or RedM servers.\r\nThe setup page will only show recipes for the game specified below !\r\nOptions are : fivem or redm",
+            "description": "Restricts to only running either FiveM or RedM servers.\nThe setup page will only show recipes for the game specified below !\nOptions are : fivem or redm (Enhanced: fivem only)",
             "env_variable": "TXHOST_GAME_NAME",
             "default_value": "fivem",
             "user_viewable": true,
@@ -120,7 +120,7 @@
         },
         {
             "name": "Game type",
-            "description": "Value to be used : gta5 for FiveM and rdr3 for RedM\r\n! Dont fill in any value it reads the game name variable and set the correct value for it !",
+            "description": "Value to be used : gta5 for FiveM and rdr3 for RedM\n! Dont fill in any value it reads the game name variable and set the correct value for it !",
             "env_variable": "GAME_TYPE",
             "default_value": "",
             "user_viewable": false,
@@ -136,6 +136,16 @@
             "user_viewable": false,
             "user_editable": false,
             "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Edition",
+            "description": "legacy: FiveM \/ RedM on FXServer. enhanced: FiveM for GTA V Enhanced (cfx-server, early access, GTA V only).\n\nReinstall the server after changing it: the install script fetches the other edition.",
+            "env_variable": "FIVEM_EDITION",
+            "default_value": "legacy",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:legacy,enhanced",
             "field_type": "text"
         }
     ]

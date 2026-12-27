@@ -15,7 +15,7 @@
         "ghcr.io\/pterodactyl\/games:valheim": "ghcr.io\/pterodactyl\/games:valheim"
     },
     "file_denylist": [],
-    "startup": ".\/valheim_server.x86_64 -nographics -batchmode -name \"{{SERVER_NAME}}\" -port {{SERVER_PORT}} -world \"{{WORLD}}\" -password \"{{PASSWORD}}\" -public {{PUBLIC_SERVER}} -saveinterval {{BACKUP_INTERVAL}} -backups {{BACKUP_COUNT}} -backupshort {{BACKUP_SHORTTIME}} -backuplong {{BACKUP_LONGTIME}} $( [[ {{ENABLE_CROSSPLAY}} -eq 1 ]] && echo \" -crossplay \") > >(sed -uE \"{{CONSOLE_FILTER}}\") & trap \"{{STOP}}\" 15; wait $!",
+    "startup": ".\/valheim_server.x86_64 -nographics -batchmode -name \"{{SERVER_NAME}}\" -port {{SERVER_PORT}} -world \"{{WORLD}}\" -password \"{{PASSWORD}}\" -public {{PUBLIC_SERVER}} -saveinterval {{BACKUP_INTERVAL}} -backups {{BACKUP_COUNT}} -backupshort {{BACKUP_SHORTTIME}} -backuplong {{BACKUP_LONGTIME}} $( [[ {{ENABLE_CROSSPLAY}} -eq 1 ]] && echo \" -crossplay \") $( [[ {{ENABLE_PRESET}} -eq 1 ]] && echo \" -preset {{PRESET}} \") $( [[ {{MODIFIERS}} -eq 1 ]] && echo \" -modifier combat {{COMBAT_MODIFIER}} -modifier deathpenalty {{DEATHPENALTY_MODIFIER}} -modifier resources {{RESOURCES_MODIFIER}} -modifier raids {{RAIDS_MODIFIER}} -modifier portals {{PORTALS_MODIFIER}} \") $( [[ {{NOBUILDCOST}} -eq 1 ]] && echo \" -setkey nobuildcost \") $( [[ {{PLAYEREVENTS}} -eq 1 ]] && echo \" -setkey playerevents \") $( [[ {{PASSIVEMOBS}} -eq 1 ]] && echo \" -setkey passivemobs \") $( [[ {{NOMAP}} -eq 1 ]] && echo \" -setkey nomap \") > >(sed -uE \"{{CONSOLE_FILTER}}\") & trap \"{{STOP}}\" 15; wait $!",
     "config": {
         "files": "{}",
         "startup": "{\r\n    \"done\": \"DungeonDB Start\"\r\n}",
@@ -188,6 +188,126 @@
             "user_viewable": false,
             "user_editable": false,
             "rules": "string",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Preset",
+            "description": "Enable gameplay difficulty preset",
+            "env_variable": "ENABLE_PRESET",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Gameplay Preset",
+            "description": "Difficulty Preset |\nWILL NOT TAKE EFFECT UNLESS ENABLE PRESET IS TOGGLED",
+            "env_variable": "PRESET",
+            "default_value": "normal",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "in:normal,casual,easy,hard,hardcore,immersive,hammer",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Modifiers",
+            "description": "Enables Gameplay Modifiers",
+            "env_variable": "MODIFIERS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Combat Modifier",
+            "description": "WILL NOT TAKE EFFECT UNLESS ENABLE MODIFIERS IS TOGGLED",
+            "env_variable": "COMBAT_MODIFIER",
+            "default_value": "hard",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "in:veryeasy,easy,hard,veryhard",
+            "field_type": "text"
+        },
+        {
+            "name": "Death Penalty Modifier",
+            "description": "WILL NOT TAKE EFFECT UNLESS ENABLE MODIFIERS IS TOGGLED",
+            "env_variable": "DEATHPENALTY_MODIFIER",
+            "default_value": "hard",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "in:casual,veryeasy,easy,hard,hardcore",
+            "field_type": "text"
+        },
+        {
+            "name": "Resource Modifier",
+            "description": "WILL NOT TAKE EFFECT UNLESS ENABLE MODIFIERS IS TOGGLED",
+            "env_variable": "RESOURCES_MODIFIER",
+            "default_value": "less",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "in:muchless,less,more,muchmore",
+            "field_type": "text"
+        },
+        {
+            "name": "Raid Modifier",
+            "description": "WILL NOT TAKE EFFECT UNLESS ENABLE MODIFIERS IS TOGGLED",
+            "env_variable": "RAIDS_MODIFIER",
+            "default_value": "more",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "in:none,muchless,less,more,muchmore",
+            "field_type": "text"
+        },
+        {
+            "name": "Portal Modifier",
+            "description": "WILL NOT TAKE EFFECT UNLESS ENABLE MODIFIERS IS TOGGLED",
+            "env_variable": "PORTALS_MODIFIER",
+            "default_value": "hard",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "in:casual,hard,veryhard",
+            "field_type": "text"
+        },
+        {
+            "name": "No Build Cost",
+            "description": "Creative Mode |\nCan only be unset via console",
+            "env_variable": "NOBUILDCOST",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Player Events",
+            "description": "Events will only happen near players. (Can help reduce lag) |\nCan only be unset via console",
+            "env_variable": "PLAYEREVENTS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Passive Mobs",
+            "description": "Creature will not attack players, unless attacked first |\nCan only be unset via console",
+            "env_variable": "PASSIVEMOBS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "No Map",
+            "description": "Disables the map entirely |\nCan only be unset via console",
+            "env_variable": "NOMAP",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
             "field_type": "text"
         }
     ]
