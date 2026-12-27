@@ -187,6 +187,8 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Los Angeles Crimes](./losangelescrimes)
 
+#### [Medieval Engineers](./medieval_engineers)
+
 #### [Midnight Ghost Hunt](./midnight_ghost_hunt)
 
 #### [Mindustry](./mindustry)
