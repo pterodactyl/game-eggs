@@ -52,7 +52,7 @@
         {
             "name": "Patchline",
             "description": "Server branch preference, Update.Patchline inside the config.json overrides this.",
-            "env_variable": "PATCHLINE",
+            "env_variable": "HYTALE_PATCHLINE",
             "default_value": "release",
             "user_viewable": true,
             "user_editable": true,
@@ -61,7 +61,7 @@
         },
         {
             "name": "Server Version",
-            "description": "Version to run: latest or a specific version.",
+            "description": "Version to run: latest, the version Hytale currently serves for the patchline, or an older version kept in .server-backups.",
             "env_variable": "SERVER_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -91,7 +91,7 @@
         },
         {
             "name": "Enable Server Backup",
-            "description": "Store a backup of the previous server version on update or patchline change.",
+            "description": "Store the server JAR and assets of the previous version on update or patchline change. Worlds and configuration are not included.",
             "env_variable": "ENABLE_SERVER_BACKUP",
             "default_value": "1",
             "user_viewable": true,
@@ -160,19 +160,9 @@
             "field_type": "text"
         },
         {
-            "name": "Compact Object Headers",
-            "description": "Enable JVM compact object headers for reduced memory usage.",
-            "env_variable": "USE_COMPACT_HEADERS",
-            "default_value": "1",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": "boolean",
-            "field_type": "text"
-        },
-        {
             "name": "Allow Self-OP",
             "description": "Allow players to use \/op self to grant themselves operator permissions.",
-            "env_variable": "ALLOW_OP",
+            "env_variable": "HYTALE_ALLOW_OP",
             "default_value": "0",
             "user_viewable": true,
             "user_editable": true,
@@ -182,7 +172,7 @@
         {
             "name": "Load Early Plugins",
             "description": "Loads binary injection plugins for the server, enable only if you understand the stability risks.",
-            "env_variable": "ACCEPT_EARLY_PLUGINS",
+            "env_variable": "HYTALE_ACCEPT_EARLY_PLUGINS",
             "default_value": "0",
             "user_viewable": true,
             "user_editable": true,

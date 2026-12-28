@@ -4,10 +4,8 @@ Set out on an adventure built for both creation and play. Hytale blends the free
 
 ## Server Ports
 
-Hytale uses a single **UDP** port for gameplay, operating over the **QUIC** transport protocol.
-An optional **query port** is available for server discovery using the **Source Query Protocol**.
+Hytale uses a single **UDP** port for gameplay, operating over the **QUIC** protocol.
 
-| Port Type        | Default |
-| ---------------- | ------- |
-| Game             | 5520    |
-| Query (Optional) | 5521    |
+| Port Type | Default |
+| --------- | ------- |
+| Game      | 5520    |
