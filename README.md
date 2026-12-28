@@ -17,7 +17,6 @@ Below is a categorized list of games with links to their respective server confi
 
 #### Among Us
 * [BetterCrewLink Server](./among_us/bettercrewlink_server)
-* [Crewlink Server](./among_us/crewlink_server)
 * [Impostor Server](./among_us/impostor_server)
 
 #### ARK
@@ -183,7 +182,7 @@ Below is a categorized list of games with links to their respective server confi
 * [Dark Multiplayer](./ksp/DMP)
 * [Luna Multiplayer](./ksp/LMP)
 
-#### [League Sandbox](./leaguesandbox)
+#### [League Sandbox](./League%20Sandbox)
 
 #### Left 4 Dead Series
 * [Left 4 Dead](./left4dead)
