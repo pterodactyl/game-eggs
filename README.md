@@ -302,6 +302,11 @@ Below is a categorized list of games with links to their respective server confi
 
 #### [Team Fortress 2](./team_fortress_2)
 
+#### Tibia
+* [Canary](./tibia/canary)
+* [Canary Playerbots](./tibia/canary_playerbots)
+* [Crystal Playerbots](./tibia/crystal_playerbots)
+
 #### [Voyager of Nera](./voyagers_of_nera)
 
 #### [Windrose](./windrose)
