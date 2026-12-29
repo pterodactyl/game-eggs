@@ -1,0 +1,152 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-29T02:24:13+00:00",
+    "name": "Canary Playerbots",
+    "author": "1LineAtaTime@users.noreply.github.com",
+    "description": "The Canary server for the 2D MMORPG Tibia with bots that hunt, trade, chat and travel like players. Installs the latest automatic beta build.",
+    "features": null,
+    "docker_images": {
+        "ghcr.io\/pterodactyl\/yolks:ubuntu_24.04": "ghcr.io\/pterodactyl\/yolks:ubuntu_24.04"
+    },
+    "file_denylist": [],
+    "startup": "SERVER_IP={{SERVER_ADDRESS}} .\/login-server > login-server.log 2>&1 & .\/canary",
+    "config": {
+        "files": "{\n    \"config.lua\": {\n        \"parser\": \"file\",\n        \"find\": {\n            \"ip =\": \"ip = \\\"{{server.build.env.SERVER_ADDRESS}}\\\"\",\n            \"serverName =\": \"serverName = \\\"{{server.build.env.SERVER_NAME}}\\\"\",\n            \"gameProtocolPort =\": \"gameProtocolPort = {{server.build.default.port}}\",\n            \"loginProtocolPort =\": \"loginProtocolPort = {{server.build.env.STATUS_PORT}}\",\n            \"statusProtocolPort =\": \"statusProtocolPort = {{server.build.env.STATUS_PORT}}\",\n            \"maxPlayers =\": \"maxPlayers = {{server.build.env.MAX_PLAYERS}}\",\n            \"mysqlHost =\": \"mysqlHost = \\\"{{server.build.env.MYSQL_HOST}}\\\"\",\n            \"mysqlPort =\": \"mysqlPort = {{server.build.env.MYSQL_PORT}}\",\n            \"mysqlDatabase =\": \"mysqlDatabase = \\\"{{server.build.env.MYSQL_DBNAME}}\\\"\",\n            \"mysqlUser =\": \"mysqlUser = \\\"{{server.build.env.MYSQL_USER}}\\\"\",\n            \"mysqlPass =\": \"mysqlPass = \\\"{{server.build.env.MYSQL_PASS}}\\\"\",\n            \"botPlayersOnline =\": \"botPlayersOnline = {{server.build.env.BOT_COUNT}}\"\n        }\n    }\n}",
+        "startup": "{\n    \"done\": \"server online!\"\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\n# Canary Playerbots installation script\n# Server files: \/mnt\/server\nset -eo pipefail\ntrap '[ $? = 0 ] || { rm -rf \/mnt\/server\/.staging; echo -e \"\\nINSTALL FAILED. Read the error above, fix it and click Reinstall.\"; }' EXIT\n\napt-get update -qq\napt-get install -y -qq mariadb-client unzip > \/dev\/null\n\n# Download everything first: if this fails, the files of an earlier install stay as they are\ncd \/mnt\/server\nrm -rf .staging && mkdir .staging && cd .staging\necho \"Downloading the latest build\"\nfor file in linux-x64.tar.gz runtime.tar.gz db-fresh.zip sql.zip; do\n    curl -fsSL --retry 3 -O https:\/\/github.com\/1LineAtaTime\/canary-bots-with-cast\/releases\/download\/ci-beta\/canary-bots-beta-$file\ndone\ncurl -fsSL --retry 3 -O https:\/\/github.com\/1LineAtaTime\/canary-bots-with-cast\/releases\/download\/ci-beta\/SHA256SUMS.txt\nsha256sum -c --ignore-missing SHA256SUMS.txt\ntar xzf canary-bots-beta-runtime.tar.gz\ntar xzf canary-bots-beta-linux-x64.tar.gz --strip-components=1\nunzip -qo '*.zip'\necho \"Downloading the map\"\ncurl -fsSL --retry 3 -o data-otservbr-global\/world\/otservbr.otbm \"$(sed -n 's\/^mapDownloadUrl = \"\\(.*\\)\".*\/\\1\/p' config.lua.dist)\"\n\n# Clients log in over HTTP: this small server does that. Newer versions need a website, so the version is fixed\ncurl -fsSL --retry 3 https:\/\/github.com\/opentibiabr\/login-server\/releases\/download\/v1.1.3\/login-server-v1.1.3-linux-amd64.tar.gz | tar xz login-server\n\n# The server file comes back last, so a failed database import can not be started by mistake\nrm -f ..\/canary\n\nif [ -z \"$MYSQL_HOST\" ]; then\n    echo \"NO DATABASE YET: create one in the Databases tab, fill in the Startup tab and click Reinstall.\"\nelse\n    export MYSQL_PWD=\"$MYSQL_PASS\"\n    db() { mariadb -h \"$MYSQL_HOST\" -P \"$MYSQL_PORT\" -u \"$MYSQL_USER\" \"$MYSQL_DBNAME\" \"$@\"; }\n    tables=$(db -N -e 'SHOW TABLES')\n    cd canary-bots-beta-sql\/fresh\/database\/bots\n    files=$(ls | grep '\\.sql$' | grep -vE '(\\.before|_rollback)\\.sql$' | sort -V)\n    if [ -z \"$tables\" ]; then\n        echo \"Importing the database\"\n        db -e \"CREATE TABLE pterodactyl_egg (applied VARCHAR(100) PRIMARY KEY)\"\n        # MariaDB does not know the MySQL 8 collation\n        sed 's\/utf8mb4_0900_ai_ci\/utf8mb4_unicode_ci\/g' ..\/..\/..\/..\/canary-bots-beta-fresh.sql | db\n        # Both accounts ship with a public password. 65000 owns the bots, nobody logs in to it\n        db -e \"UPDATE accounts SET password = '$(printf %s \"$ADMIN_PASSWORD\" | sha1sum | cut -c1-40)' WHERE id = 1;\n               UPDATE accounts SET password = '$(openssl rand -hex 20)' WHERE id = 65000\"\n        # A new database already contains all of these\n        for file in $files canary-bots-beta; do db -e \"INSERT INTO pterodactyl_egg VALUES ('$file')\"; done\n    elif ! grep -qx pterodactyl_egg <<< \"$tables\"; then\n        echo \"The database was not made by this egg: left as it is.\"\n    elif [ -z \"$(db -N -e \"SELECT 1 FROM pterodactyl_egg WHERE applied = 'canary-bots-beta'\")\" ]; then\n        echo \"This database is from an unfinished import or from another egg. Use a new, empty database.\"\n        false\n    else\n        # Run only the files that were added since the import: running an old one again would reset the bots\n        for file in $files; do\n            [ -n \"$(db -N -e \"SELECT 1 FROM pterodactyl_egg WHERE applied = '$file'\")\" ] && continue\n            [ -n \"$backup\" ] || mariadb-dump --single-transaction --no-tablespaces -h \"$MYSQL_HOST\" -P \"$MYSQL_PORT\" -u \"$MYSQL_USER\" \"$MYSQL_DBNAME\" | gzip > \"\/mnt\/server\/database-before-update-$(date +%Y%m%d-%H%M%S).sql.gz\"\n            backup=done\n            echo \"Updating the database: $file\"\n            db < \"$file\"\n            db -e \"INSERT INTO pterodactyl_egg VALUES ('$file')\"\n        done\n    fi\nfi\n\ncd \/mnt\/server\nrm -rf data data-otservbr-global\nmv .staging\/{data,data-otservbr-global,config.lua.dist,libbot_engine.so,login-server} .\n[ -f config.lua ] || cp config.lua.dist config.lua\n[ -f key.pem ] || mv .staging\/key.pem .\nmv .staging\/canary . && chmod +x canary login-server\nrm -rf .staging\necho \"Canary Playerbots installed\"\n",
+            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Server Name",
+            "description": "The name players see.",
+            "env_variable": "SERVER_NAME",
+            "default_value": "Canary Playerbots",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64|regex:\/\\A[^\"\\\\{}\\p{Cc}]*\\z\/u",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Address",
+            "description": "The public IPv4 address players connect to. The server sends it to the client after the login.",
+            "env_variable": "SERVER_ADDRESS",
+            "default_value": "127.0.0.1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|ipv4",
+            "field_type": "text"
+        },
+        {
+            "name": "Login Port",
+            "description": "Port of the web login (HTTP). Add it to the server as a second allocation. In the client, players enter http:\/\/<server address>\/login as the server and this as the port.",
+            "env_variable": "LOGIN_HTTP_PORT",
+            "default_value": "8080",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1024,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Status Port",
+            "description": "Port for server lists. Only needs its own allocation if you want your server to appear in them.",
+            "env_variable": "STATUS_PORT",
+            "default_value": "7171",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1024,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Max Players",
+            "description": "0 = no limit.",
+            "env_variable": "MAX_PLAYERS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:0,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Bots Online",
+            "description": "How many bots play at the same time (0 to 997). More bots need more memory and CPU.",
+            "env_variable": "BOT_COUNT",
+            "default_value": "200",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:0,997",
+            "field_type": "text"
+        },
+        {
+            "name": "Admin Password",
+            "description": "Password of the admin account \"@god\". Only used when the database is created: change it in the game or on your website afterwards.",
+            "env_variable": "ADMIN_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|between:8,64",
+            "field_type": "text"
+        },
+        {
+            "name": "Database Host",
+            "description": "From the Databases tab, without the port. Click Reinstall after you fill in the database.",
+            "env_variable": "MYSQL_HOST",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255|regex:\/\\A[A-Za-z0-9.:_-]*\\z\/",
+            "field_type": "text"
+        },
+        {
+            "name": "Database Port",
+            "description": "From the Databases tab.",
+            "env_variable": "MYSQL_PORT",
+            "default_value": "3306",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Database Name",
+            "description": "From the Databases tab.",
+            "env_variable": "MYSQL_DBNAME",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:64|regex:\/\\A[A-Za-z0-9_-]*\\z\/",
+            "field_type": "text"
+        },
+        {
+            "name": "Database User",
+            "description": "From the Databases tab.",
+            "env_variable": "MYSQL_USER",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:80|regex:\/\\A[A-Za-z0-9_.-]*\\z\/",
+            "field_type": "text"
+        },
+        {
+            "name": "Database Password",
+            "description": "From the Databases tab.",
+            "env_variable": "MYSQL_PASS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:128|regex:\/\\A[^\"\\\\{}\\p{Cc}]*\\z\/u",
+            "field_type": "text"
+        }
+    ]
+}
