@@ -81,6 +81,11 @@ Mohist is a minecraft forge server software that implements the Paper/Spigot/Buk
 [GT:NH Wiki](https://gtnh.miraheze.org/wiki/Main_Page)
 A Minecraft 1.7.10 modpack maintained and supported by dedicated community members just like you!
 
+## [Horizon](horizon)
+
+[Horizon Website](https://playhorizon.dev)
+Minecraft: Java Edition rewritten in Rust, with a native dedicated server.
+
 ## [NanoLimbo](nanolimbo)
 
 [NanoLimbo GitHub](https://github.com/Nan1t/NanoLimbo)
