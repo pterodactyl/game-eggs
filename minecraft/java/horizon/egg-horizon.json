@@ -1,0 +1,112 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-30T21:00:00+01:00",
+    "name": "Horizon",
+    "author": "hello@itsdavlooo.dev",
+    "description": "Horizon is Minecraft: Java Edition rewritten in Rust. This egg runs its dedicated server, which needs game files prepared from your own copy of Minecraft.",
+    "features": null,
+    "docker_images": {
+        "Debian": "ghcr.io\/ptero-eggs\/yolks:debian"
+    },
+    "file_denylist": [],
+    "startup": ".\/horizon\/horizon-server run",
+    "config": {
+        "files": "{\r\n    \"server.toml\": {\r\n        \"parser\": \"file\",\r\n        \"find\": {\r\n            \"port = \": \"port = {{server.build.default.port}}\"\r\n        }\r\n    }\r\n}",
+        "startup": "{\r\n    \"done\": \")! For help, type \"\r\n}",
+        "logs": "{}",
+        "stop": "stop"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\r\n# Horizon Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\nset -e\r\n\r\n# The Horizon installer checks the release signature with OpenSSL 3\r\nif ! command -v openssl > \/dev\/null; then\r\n    apt-get update -qq\r\n    apt-get install -y -qq openssl\r\nfi\r\n\r\nmkdir -p \/mnt\/server\/resources\r\ncd \/mnt\/server\r\n\r\n# Wings limits \/tmp to 100 MB by default, less than the server archive\r\nWORK=$(mktemp -d \/mnt\/server\/.install.XXXXXX)\r\nexport TMPDIR=\"$WORK\"\r\ntrap 'rm -rf \"$WORK\"' EXIT\r\ncurl -fsSL -o \"$WORK\/install.sh\" https:\/\/dl.playhorizon.dev\/install\/install.sh\r\nsh \"$WORK\/install.sh\" --version \"${HORIZON_VERSION:-nightly}\" --dir \"$WORK\/horizon\" --bin \"$WORK\/bin\"\r\n\r\n# Replace the program only. Worlds, settings and game files are kept on a reinstall\r\nRELEASE=$(readlink -f \"$WORK\/horizon\/current\")\r\nrm -rf \"$RELEASE\/.local\" horizon\r\nmv \"$RELEASE\" horizon\r\n\r\n# Write server.toml from the egg variables. This stops here if the EULA was not accepted\r\nif [ ! -s server.toml ]; then\r\n    rm -f server.toml\r\n    .\/horizon\/horizon-server init --yes --port 25565\r\nfi\r\n\r\necho \"Install complete. Upload your prepared Minecraft files to resources\/ before starting the server.\"",
+            "container": "ghcr.io\/ptero-eggs\/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Accept the Minecraft EULA",
+            "description": "Set to true to accept the Minecraft EULA (https:\/\/aka.ms\/MinecraftEULA). The install stops until it is accepted.",
+            "env_variable": "HORIZON_EULA",
+            "default_value": "false",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "Horizon version",
+            "description": "The release to install: nightly for the newest one, or a release tag. Reinstall the server to update.",
+            "env_variable": "HORIZON_VERSION",
+            "default_value": "nightly",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64|regex:\/^[A-Za-z0-9][A-Za-z0-9._-]*$\/",
+            "field_type": "text"
+        },
+        {
+            "name": "World name",
+            "description": "Name of the world folder. Only used when server.toml is created by the install.",
+            "env_variable": "HORIZON_WORLD",
+            "default_value": "world",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "World seed",
+            "description": "Leave empty for a random seed. Only used when server.toml is created by the install.",
+            "env_variable": "HORIZON_SEED",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "Whitelist",
+            "description": "Only let listed players join. Only used when server.toml is created by the install.",
+            "env_variable": "HORIZON_WHITELIST",
+            "default_value": "true",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "Whitelisted players",
+            "description": "Player names separated by commas. Only used when server.toml is created by the install.",
+            "env_variable": "HORIZON_PLAYERS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:512",
+            "field_type": "text"
+        },
+        {
+            "name": "Operator",
+            "description": "Player to make an operator. If empty, the first whitelisted player becomes one. Only used when server.toml is created by the install.",
+            "env_variable": "HORIZON_OP",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:16",
+            "field_type": "text"
+        },
+        {
+            "name": "Online mode",
+            "description": "Check players' Minecraft accounts. Only used when server.toml is created by the install.",
+            "env_variable": "HORIZON_ONLINE",
+            "default_value": "true",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        }
+    ]
+}
